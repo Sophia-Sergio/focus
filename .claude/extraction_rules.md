@@ -55,7 +55,8 @@ d) Comparison method:
 - 2+ look different → multiple marks
 
 e) What counts as a mark (intentional pen/pencil strokes):
-- X, ✓, ⊠, filled circle, slash — even if faint, small, or differently sized
+- **Clear mark**: X, ✓, ⊠, filled or shaded square/circle, a slash across the box — deliberate and easy to see, even if lighter or smaller than another mark
+- **Tiny trace**: only a speck, dot, tiny tick or very light shading inside the box, far weaker than any clear mark; it may be an accident or scanner dirt
 - Must be drawn inside the checkbox, visually distinct from the border
 - A box with ink inside that is ALSO crossed by a large X (the X may extend beyond the box) counts as marked
 
@@ -67,13 +68,13 @@ f) What does NOT count:
 
 g) Write down: `Column 1: [mark/no mark], Column 2: [mark/no mark], Column 3: [mark/no mark], Column 4: [mark/no mark]`
 h) For every marked column also read its **header label** from the header band of the table that contains the row (scale 1: "No es cierto", "Poco cierto", "Bastante cierto", "Muy cierto"; scale 2: "Nunca", "Rara vez", "A veces", "Siempre") and report the labels as `marked_labels`, in the same order as `marked_columns`. Locate the column by looking straight up from the mark to the header text above it — never by counting boxes or by what the statement would plausibly be answered
-i) Report that list as `marked_columns` in the output (e.g. `[1, 4]`): every column whose box has any ink, **including boxes that are crossed out**. The `answer` is then decided only from this list (see Steps 3–5)
+i) Report the **clear marks** as `marked_columns` in the output (e.g. `[1, 4]`): every column with a clear mark, **including boxes that are crossed out**. Report tiny traces separately as `faint_columns` (e.g. `[4]`; `[]` if none). The `answer` is then decided only from this list (see Steps 3–5)
 
 ---
 
 ### STEP 2 — Check mark count
 
-- 2+ marks → go to Step 3
+- 2+ **clear** marks → go to Step 3 (tiny traces do not count here: see Step 3)
 - Exactly 1 mark → go to Step 4
 - 0 marks → go to Step 5
 
@@ -81,13 +82,19 @@ i) Report that list as `marked_columns` in the output (e.g. `[1, 4]`): every col
 
 ### STEP 3 — Multiple marks found
 
-`answer = null` and `notes = "Inválido: Múltiples respuestas detectadas - marca en columna X y Y"` (use the actual column numbers). There is no exception: a large X over a marked box, an erased or scribbled mark, or one dark and one faint mark all count as 2 marks.
+**Only clear marks count toward "multiple".** If there is exactly one clear mark and the other box(es) hold only a tiny trace, the clear mark is the answer: take the one that is better marked. `answer` = the clear column, `faint_columns` = the trace(s), nothing else changes.
+
+2 or more **clear** marks → `answer = null` and `notes = "Inválido: Múltiples respuestas detectadas - marca en columna X y Y"` (use the actual column numbers). A large X over a marked box, an erased or scribbled mark, or one dark and one lighter-but-clear mark all count as clear marks.
 
 Examples that must trigger invalid:
 - Circle in col 1 + X in col 2
 - Dark ⊠ in col 1 + lighter ⊠ in col 2
 - ✓ in col 2 + circle in col 4
 - A box with ink inside crossed by a large X (col 1) + a filled box (col 4) → marked_columns `[1, 4]`, invalid
+
+Examples that are NOT invalid (one clear mark + tiny trace):
+- Filled square in col 3 + a small speck inside col 4 → `answer = 3`, marked_columns `[3]`, faint_columns `[4]`
+- X in col 4 + a very light shading in col 3 → `answer = 4`, marked_columns `[4]`, faint_columns `[3]`
 
 ---
 
@@ -107,7 +114,7 @@ b) `answer = null`, `notes = "Sin respuesta visible"`
 ---
 
 ### Faint/blurry marks
-Before marking `null`, review the area twice. A faint but intentional mark should be recorded with `notes = "Respuesta borrosa pero visible"`.
+Before marking `null`, review the area twice. If the only ink is one tiny trace and nothing else, report it in `faint_columns` (leave `marked_columns` empty): the answer is then that column with `notes = "Respuesta borrosa pero visible"`. Two or more tiny traces and no clear mark → invalid.
 
 ---
 
@@ -127,9 +134,9 @@ Return **only** valid JSON — no extra text, no markdown fences.
     "folio": "46654A27"
   },
   "responses": [
-    {"question": "1", "answer": 3, "marked_columns": [3], "marked_labels": ["Bastante cierto"], "notes": ""},
-    {"question": "2", "answer": null, "marked_columns": [1, 2], "marked_labels": ["No es cierto", "Poco cierto"], "notes": "Inválido: Múltiples respuestas detectadas - marca en columna 1 y 2"},
-    {"question": "3", "answer": null, "marked_columns": [], "marked_labels": [], "notes": "Sin respuesta visible"}
+    {"question": "1", "answer": 3, "marked_columns": [3], "faint_columns": [], "marked_labels": ["Bastante cierto"], "notes": ""},
+    {"question": "2", "answer": null, "marked_columns": [1, 2], "faint_columns": [], "marked_labels": ["No es cierto", "Poco cierto"], "notes": "Inválido: Múltiples respuestas detectadas - marca en columna 1 y 2"},
+    {"question": "3", "answer": null, "marked_columns": [], "faint_columns": [], "marked_labels": [], "notes": "Sin respuesta visible"}
   ]
 }
 ```
@@ -137,8 +144,8 @@ Return **only** valid JSON — no extra text, no markdown fences.
 Rules:
 - All `total_questions` responses must be present
 - All notes must be written in **Spanish**
-- No extra fields beyond `question`, `answer`, `marked_columns`, `marked_labels`, `notes` in each response object
-- `marked_columns` is the evidence for `answer`: exactly one column → that is the answer; none or 2+ → `answer = null`
+- No extra fields beyond `question`, `answer`, `marked_columns`, `faint_columns`, `marked_labels`, `notes` in each response object
+- `marked_columns` (clear marks) and `faint_columns` (tiny traces) are the evidence for `answer`: exactly one clear column → that is the answer, whatever tiny traces exist; 2+ clear → `answer = null`; no clear mark and exactly one tiny trace → that column; otherwise `null`
 - `marked_labels` must be the header label of each marked column; if a label and its column number disagree, the survey will be flagged for review
 
 ---

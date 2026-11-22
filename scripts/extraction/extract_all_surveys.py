@@ -79,23 +79,27 @@ except ImportError:
 load_dotenv(Path(__file__).parent.parent / ".env")
 
 
-MODEL_ID = "claude-sonnet-4-5-20250929"
+MODEL_ID = "claude-sonnet-5-5"
 
-# USD per million tokens (Claude Sonnet 4.5), standard (synchronous) API. Update if the model changes.
-# Batch API = 50% off all of these. Prompt-cache writes cost 1.25x input (5-min TTL) or 2x (1-hour TTL);
-# cache reads cost 0.1x input.
-PRICING_PER_MTOK = {
-    "input": 3.00,
-    "output": 15.00,
-    "cache_write_5m": 3.75,
-    "cache_write_1h": 6.00,
-    "cache_read": 0.30,
+# USD per million tokens, standard (synchronous) API. Batch API = 50% off all of these. Prompt-cache writes cost
+# 1.25x input (5-min TTL) or 2x (1-hour TTL); cache reads cost 0.1x input. Thinking tokens are billed as output.
+# Update when models or prices change (Haiku 5.5 prices are for prompts up to 100K tokens).
+MODEL_PRICING = {
+    "claude-sonnet-5-5": {"input": 2.00, "output": 10.00, "cache_write_5m": 2.50, "cache_write_1h": 4.00, "cache_read": 0.10},
+    "claude-haiku-5-5": {"input": 0.10, "output": 0.50, "cache_write_5m": 0.125, "cache_write_1h": 0.20, "cache_read": 0.01},
+    "claude-haiku-4-5": {"input": 1.00, "output": 5.00, "cache_write_5m": 1.25, "cache_write_1h": 2.00, "cache_read": 0.10},
+    "claude-sonnet-4-6": {"input": 3.00, "output": 15.00, "cache_write_5m": 3.75, "cache_write_1h": 6.00, "cache_read": 0.30},
+    "claude-sonnet-5": {"input": 2.00, "output": 10.00, "cache_write_5m": 2.50, "cache_write_1h": 4.00, "cache_read": 0.20},
+    "claude-sonnet-4-5-20250929": {"input": 3.00, "output": 15.00, "cache_write_5m": 3.75, "cache_write_1h": 6.00, "cache_read": 0.30},
 }
+ACTIVE_MODEL = MODEL_ID          # set from --model
 BATCH_DISCOUNT = 0.5
 
 
-def build_usage(usage, model: str = MODEL_ID, batch: bool = False) -> Dict:
+def build_usage(usage, model: Optional[str] = None, batch: bool = False) -> Dict:
     """Turn an Anthropic `usage` object into a token/cost summary (batch pricing if batch=True)."""
+    model = model or ACTIVE_MODEL
+    price = MODEL_PRICING.get(model) or MODEL_PRICING[MODEL_ID]    # unknown model: cost is only an estimate
     input_tokens = getattr(usage, "input_tokens", 0) or 0
     output_tokens = getattr(usage, "output_tokens", 0) or 0
     cache_write = getattr(usage, "cache_creation_input_tokens", 0) or 0
@@ -106,11 +110,11 @@ def build_usage(usage, model: str = MODEL_ID, batch: bool = False) -> Dict:
     if w5 is None and w1 is None:          # no TTL breakdown: assume the 5-minute rate
         w5, w1 = cache_write, 0
     cost = (
-        input_tokens * PRICING_PER_MTOK["input"]
-        + output_tokens * PRICING_PER_MTOK["output"]
-        + (w5 or 0) * PRICING_PER_MTOK["cache_write_5m"]
-        + (w1 or 0) * PRICING_PER_MTOK["cache_write_1h"]
-        + cache_read * PRICING_PER_MTOK["cache_read"]
+        input_tokens * price["input"]
+        + output_tokens * price["output"]
+        + (w5 or 0) * price["cache_write_5m"]
+        + (w1 or 0) * price["cache_write_1h"]
+        + cache_read * price["cache_read"]
     ) / 1_000_000
     if batch:
         cost *= BATCH_DISCOUNT
@@ -150,6 +154,10 @@ def validate_rut(rut: str) -> bool:
 class SurveyExtractor:
     """Extracts survey data from PDF files using Claude API."""
 
+    # Reasoning effort: None = the model default ("high" on Sonnet 5.5); or "low" | "medium" | "high" | "xhigh" | "max".
+    # Lower effort = fewer thinking tokens = cheaper/faster. Set from --effort.
+    effort: Optional[str] = None
+
     def __init__(self, api_key: Optional[str] = None):
         """Initialize the extractor with Anthropic API key."""
         self.api_key = api_key or os.environ.get("ANTHROPIC_API_KEY")
@@ -158,7 +166,8 @@ class SurveyExtractor:
                 "ANTHROPIC_API_KEY not found. "
                 "Set it as an environment variable or pass it to the constructor."
             )
-        self.client = anthropic.Anthropic(api_key=self.api_key)
+        # Explicit timeout: the SDK default waits up to 10 minutes on a stalled request.
+        self.client = anthropic.Anthropic(api_key=self.api_key, timeout=300.0, max_retries=2)
 
     def pdf_to_base64_images(self, pdf_path: str) -> List[Dict]:
         """Convert PDF pages to base64-encoded images."""
@@ -236,15 +245,30 @@ The extraction rules are in the system prompt. Extract the survey shown in the i
         if cache_ttl and cache_ttl != "5m":
             cache_control["ttl"] = cache_ttl
         params = {
-            "model": MODEL_ID,
+            "model": ACTIVE_MODEL,
+            # Sonnet 5.5 thinks by default (adaptive) and rejects non-default `temperature`; thinking tokens
+            # count toward max_tokens, so leave room for them (a full survey answer is only ~1-2k tokens).
             "max_tokens": 16000,
-            "temperature": 0,
             "system": [{"type": "text", "text": extraction_rules, "cache_control": cache_control}],
             "messages": [{"role": "user", "content": images + [{"type": "text", "text": context}]}],
         }
+        if self.effort:
+            params["output_config"] = {"effort": self.effort}
         ctx = {"pdf_path": str(pdf_path), "survey_id": filename_without_ext, "grade_range": grade_range,
                "total_questions": total_questions}
         return params, ctx
+
+    @staticmethod
+    def response_text(message) -> str:
+        """Concatenate the text blocks (the response may begin with thinking blocks). Raises on a refusal or
+        when the output was cut off by max_tokens, since the JSON would be unusable."""
+        stop = getattr(message, "stop_reason", None)
+        if stop == "refusal":
+            raise RuntimeError(f"model refused the request ({getattr(message, 'stop_details', None)})")
+        text = "".join(b.text for b in message.content if getattr(b, "type", None) == "text")
+        if stop == "max_tokens":
+            raise RuntimeError("response truncated at max_tokens; raise max_tokens")
+        return text
 
     @staticmethod
     def context_for(pdf_path: str) -> Dict:
@@ -265,44 +289,57 @@ The extraction rules are in the system prompt. Extract the survey shown in the i
 
     @staticmethod
     def enforce_mark_rule(responses: List[Dict], scale_1_end: Optional[int] = None) -> int:
-        """Apply the mark-counting rule deterministically from the model's `marked_columns` evidence:
-        exactly 1 marked column -> that is the answer; 2+ -> null (invalid); 0 -> null (no answer).
-        Overrides the model's own `answer` when it disagrees (e.g. a crossed-out box that it ignored).
-        If `marked_labels` (header text of each marked column) is present and disagrees with the column
-        number(s) for that question's scale, the answer is set to null with a review note: the model is
-        contradicting itself, so the reading is not trusted.
+        """Apply the mark-counting rule deterministically from the model's evidence:
+          marked_columns = CLEAR marks, faint_columns = tiny traces (a speck, tiny tick, very light shading).
+          exactly 1 clear mark          -> that is the answer (tiny traces elsewhere are noted, not counted)
+          2+ clear marks                -> null (invalid, multiple answers)
+          0 clear, exactly 1 faint      -> that column ("Respuesta borrosa pero visible")
+          0 clear, 2+ faint             -> null (invalid)
+          nothing                       -> null (no answer)
+        Overrides the model's own `answer` when it disagrees. If `marked_labels` (header text of each clear
+        column) contradicts the column number (in either scale) the answer is set to null with a review note.
         Responses without `marked_columns` are left untouched. Returns how many answers were overridden."""
+        def clean(xs):
+            return sorted({c for c in xs if isinstance(c, int) and 1 <= c <= 4}) if isinstance(xs, list) else []
+        def listed(cols):
+            return ", ".join(map(str, cols[:-1])) + f" y {cols[-1]}"
+
         changed = 0
         for r in responses:
-            cols = r.get("marked_columns")
-            if not isinstance(cols, list):
+            if not isinstance(r.get("marked_columns"), list):
                 continue
-            cols = sorted({c for c in cols if isinstance(c, int) and 1 <= c <= 4})
-            r["marked_columns"] = cols
-            if len(cols) == 1:
-                new_answer, new_note = cols[0], r.get("notes", "")
-                if str(new_note).startswith(("Inválido", "Sin respuesta")):
-                    new_note = ""
-            elif len(cols) == 0:
+            clear = clean(r["marked_columns"])
+            faint = [c for c in clean(r.get("faint_columns")) if c not in clear]
+            r["marked_columns"] = clear
+            if "faint_columns" in r or faint:
+                r["faint_columns"] = faint
+            note_in = str(r.get("notes") or "")
+            keep = "" if note_in.startswith(("Inválido", "Sin respuesta", "Revisar", "Marca tenue", "Respuesta borrosa")) else note_in
+            if len(clear) == 1:
+                new_answer = clear[0]
+                new_note = (f"Marca tenue ignorada en columna {', '.join(map(str, faint))}" if faint else keep)
+            elif len(clear) >= 2:
                 new_answer = None
-                new_note = r.get("notes") or "Sin respuesta visible"
+                new_note = f"Inválido: Múltiples respuestas detectadas - marca en columna {listed(clear)}"
+            elif len(faint) == 1:
+                new_answer, new_note = faint[0], "Respuesta borrosa pero visible"
+            elif len(faint) >= 2:
+                new_answer = None
+                new_note = f"Inválido: Múltiples respuestas detectadas - marcas tenues en columna {listed(faint)}"
             else:
-                new_answer = None
-                listed = ", ".join(map(str, cols[:-1])) + f" y {cols[-1]}"
-                new_note = f"Inválido: Múltiples respuestas detectadas - marca en columna {listed}"
+                new_answer, new_note = None, "Sin respuesta visible"
             labels = r.get("marked_labels")
-            if scale_1_end is not None and isinstance(labels, list) and cols:
-                try:
-                    scale = SurveyExtractor.SCALE_1 if int(r.get("question")) <= scale_1_end else SurveyExtractor.SCALE_2
-                except (TypeError, ValueError):
-                    scale = None
-                if scale is not None:
-                    expected = [SurveyExtractor._norm_label(scale[c - 1]) for c in cols]
-                    given = [SurveyExtractor._norm_label(x) for x in labels]
-                    if expected != given:
-                        new_answer = None
-                        new_note = (f"Revisar: la columna marcada ({', '.join(map(str, cols))}) no coincide con la "
-                                    f"etiqueta leída ({', '.join(map(str, labels)) or 'ninguna'})")
+            if isinstance(labels, list) and clear:
+                # The scale order differs by form (TEST-A: certainty then frequency; TEST-B: frequency then
+                # certainty), so accept the label of EITHER scale at that column position. A label that
+                # belongs to a different position (e.g. "Bastante cierto" under column 2) is still caught.
+                ok_labels = [{SurveyExtractor._norm_label(SurveyExtractor.SCALE_1[c - 1]),
+                              SurveyExtractor._norm_label(SurveyExtractor.SCALE_2[c - 1])} for c in clear]
+                given = [SurveyExtractor._norm_label(x) for x in labels]
+                if len(given) != len(clear) or any(g not in ok for g, ok in zip(given, ok_labels)):
+                    new_answer = None
+                    new_note = (f"Revisar: la columna marcada ({', '.join(map(str, clear))}) no coincide con la "
+                                f"etiqueta leída ({', '.join(map(str, labels)) or 'ninguna'})")
             if r.get("answer") != new_answer:
                 changed += 1
             r["answer"], r["notes"] = new_answer, new_note
@@ -360,8 +397,11 @@ The extraction rules are in the system prompt. Extract the survey shown in the i
 
             for attempt in range(max_retries):
                 try:
-                    message = self.client.messages.create(**params)
-                    return self.build_survey_data(message.content[0].text, ctx, message.usage)
+                    call_params = dict(params)
+                    if "output_config" in call_params:   # older SDKs (<0.76) don't know this parameter
+                        call_params["extra_body"] = {"output_config": call_params.pop("output_config")}
+                    message = self.client.messages.create(**call_params)
+                    return self.build_survey_data(self.response_text(message), ctx, message.usage)
                 except anthropic.RateLimitError:
                     wait_time = (2 ** attempt) * 5  # Exponential backoff: 5s, 10s, 20s
                     print(f"⚠️  Rate limit hit. Waiting {wait_time}s before retry {attempt + 1}/{max_retries}...")
@@ -601,7 +641,7 @@ def collect_batches(extractor: "SurveyExtractor", base_dir: str, force: bool = F
             message = result.result.message
             ctx = extractor.context_for(pdf)
             try:
-                data = extractor.build_survey_data(message.content[0].text, ctx, message.usage, batch=True)
+                data = extractor.build_survey_data(extractor.response_text(message), ctx, message.usage, batch=True)
             except Exception as e:
                 failed += 1
                 print(f"  ✗ {Path(pdf).name}: {e}")
@@ -707,6 +747,7 @@ def process_all_surveys(base_dir: str, api_key: Optional[str] = None,
 
 
 def main():
+    global ACTIVE_MODEL
     import argparse
 
     parser = argparse.ArgumentParser(
@@ -735,10 +776,17 @@ def main():
     parser.add_argument("--refresh-responses", action="store_true",
                         help="With --batch: re-extract surveys whose JSON lacks `marked_columns` and replace only "
                              "their `responses` (metadata, folio and rename info are kept)")
+    parser.add_argument("--model", choices=sorted(MODEL_PRICING),
+                        help=f"Claude model to use (default: {MODEL_ID})")
+    parser.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"],
+                        help="Reasoning effort for the model (default: the model's own default, high). "
+                             "Lower = cheaper and faster")
     parser.add_argument("--wait", action="store_true",
                         help="With --batch: poll and collect until all batches finish")
 
     args = parser.parse_args()
+    SurveyExtractor.effort = args.effort
+    ACTIVE_MODEL = args.model or MODEL_ID
 
     if args.test:
         args.max_files = 3
