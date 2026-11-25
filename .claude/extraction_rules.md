@@ -57,14 +57,15 @@ d) Comparison method:
 e) What counts as a mark (intentional pen/pencil strokes):
 - **Clear mark**: X, ✓, ⊠, filled or shaded square/circle, a slash across the box — deliberate and easy to see, even if lighter or smaller than another mark
 - **Tiny trace**: only a speck, dot, tiny tick or very light shading inside the box, far weaker than any clear mark; it may be an accident or scanner dirt
-- Must be drawn inside the checkbox, visually distinct from the border
+- Must be drawn inside the checkbox, or touching it / lying right next to it inside the same answer cell (see "Stray stroke" below), and visually distinct from the border
+- **Stray stroke**: a deliberate pen stroke (a slash, a short line, a scribble) that sits inside the answer cell of a column but only touches the printed square or lies partly/fully just outside it — typically the student's X that missed the box (e.g. a slanted line over the top edge of the "Siempre" square while the other three squares are empty). It is a real answer attempt, not noise: report its column in `faint_columns` (not `marked_columns`). If it is the only ink in the row, it is the answer
 - A box with ink inside that is ALSO crossed by a large X (the X may extend beyond the box) counts as marked
 
 f) What does NOT count:
 - Scattered tiny dots (printing artifacts)
 - Random smudges without clear shape
 - Grid lines, page borders, background patterns
-- Stray marks outside the checkbox area
+- Marks that belong to no answer cell: the question text, the row number, the margins, the cell of a different row, dirt or fold lines. (A stroke inside the answer cell that touches or sits next to the square is a **stray stroke**, which does count — see above)
 
 g) Write down: `Column 1: [mark/no mark], Column 2: [mark/no mark], Column 3: [mark/no mark], Column 4: [mark/no mark]`
 h) For every marked column also read its **header label** from the header band of the table that contains the row (scale 1: "No es cierto", "Poco cierto", "Bastante cierto", "Muy cierto"; scale 2: "Nunca", "Rara vez", "A veces", "Siempre") and report the labels as `marked_labels`, in the same order as `marked_columns`. Locate the column by looking straight up from the mark to the header text above it — never by counting boxes or by what the statement would plausibly be answered
@@ -91,6 +92,11 @@ Examples that must trigger invalid:
 - Dark ⊠ in col 1 + lighter ⊠ in col 2
 - ✓ in col 2 + circle in col 4
 - A box with ink inside crossed by a large X (col 1) + a filled box (col 4) → marked_columns `[1, 4]`, invalid
+
+Stray stroke examples:
+- All four squares empty, but a slanted slash over the top edge of the col 4 square → `answer = 4`, marked_columns `[]`, faint_columns `[4]`
+- X inside the col 2 square + a stray stroke next to the col 4 square → `answer = 2` (one clear mark; the stray stroke is ignored), marked_columns `[2]`, faint_columns `[4]`
+- Two different stray strokes (cols 1 and 3), no clear mark → invalid
 
 Examples that are NOT invalid (one clear mark + tiny trace):
 - Filled square in col 3 + a small speck inside col 4 → `answer = 3`, marked_columns `[3]`, faint_columns `[4]`

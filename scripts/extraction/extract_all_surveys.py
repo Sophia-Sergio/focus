@@ -3,6 +3,9 @@
 Survey PDF Extraction Script
 Processes PDF survey files and extracts responses to JSON format.
 
+Big jobs: a folder with more than 200 pending surveys automatically runs through the Batches API
+(as if --batch --wait were given); pass --sync to force the synchronous API.
+
 Usage examples:
     # Batches API (50% cheaper; results arrive asynchronously, usually < 1 hour)
     python3 extract_all_surveys.py /path/to/pdfs --batch --wait     # submit and wait
@@ -541,6 +544,7 @@ def _run_batch(extractor: "SurveyExtractor", pending: List[Tuple[str, str]], del
 # Submitted batches are recorded in <dir>/.extract_batches.json so runs can be resumed.
 # ---------------------------------------------------------------------------
 BATCH_STATE = ".extract_batches.json"
+BATCH_AUTO_THRESHOLD = 200      # a folder with more pending surveys than this runs through the Batches API
 BATCH_MAX_BYTES = 180 * 1024 * 1024      # API limit is 256 MB per batch; keep headroom
 BATCH_MAX_REQUESTS = 5000
 
@@ -781,6 +785,9 @@ def main():
     parser.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"],
                         help="Reasoning effort for the model (default: the model's own default, high). "
                              "Lower = cheaper and faster")
+    parser.add_argument("--sync", action="store_true",
+                        help=f"Force the synchronous API even when more than {BATCH_AUTO_THRESHOLD} surveys are pending "
+                             "(by default big folders use the Batches API, 50%% cheaper)")
     parser.add_argument("--wait", action="store_true",
                         help="With --batch: poll and collect until all batches finish")
 
@@ -791,6 +798,19 @@ def main():
     if args.test:
         args.max_files = 3
         print("TEST MODE — processing only 3 files")
+
+    # Big jobs default to the Batches API (50% cheaper). --refresh-responses on a folder only exists as a batch job.
+    if os.path.isdir(args.target) and not (args.batch or args.collect):
+        if args.refresh_responses:
+            args.batch = args.wait = True
+        elif not args.sync:
+            n_pending = len(find_pending_pdfs(args.target, force=args.force))
+            if args.max_files:
+                n_pending = min(n_pending, args.max_files)
+            if n_pending > BATCH_AUTO_THRESHOLD:
+                print(f"{n_pending} surveys pending (> {BATCH_AUTO_THRESHOLD}): using the Batches API "
+                      f"(50% cheaper, results usually within an hour). Pass --sync to use the synchronous API.")
+                args.batch = args.wait = True
 
     if args.batch or args.collect:
         extractor = _make_extractor(args.api_key)

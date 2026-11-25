@@ -1,27 +1,25 @@
 #!/usr/bin/env python3
-"""Download the 'Planilla revisión encuestas' Google Sheet and add column N
-("Encuestas extraídas"): number of extracted survey JSONs per colegio/curso/letra.
+"""Count survey PDFs per colegio/curso/letra and write them into column O
+("digitalizadas") of the 'Planilla revisión encuestas_entrega 1 y 2' Google Sheet.
 
 Usage:
-    python3 2026-09/scripts/build/planilla_extracted_counts.py [--json-dir DIR] [--out FILE]
-                                                            [--no-upload] [--folder-id ID]
+    python3 2026-09/scripts/build/planilla_extracted_counts.py [--pdf-dir DIR] [--dry-run]
+                                                            [--file-id ID] [--sheet NAME]
 
-After saving, the file is uploaded to your Google Drive (My Drive, or --folder-id)
-as a NEW Google Sheet named "Planilla revisión encuestas - extraídas <date time>".
-Every run creates a new file; nothing existing is overwritten. Upload uses the narrow
-drive.file scope (only files this script creates) with its own token
-(~/.credentials/drive_uploader.json); the first run opens a browser to authorize.
+The sheet is updated IN PLACE through the Sheets API, touching only column O of rows
+whose (RBD, Curso, Letra) key is known. Header, other columns and other tabs are left
+alone. Cells in column O that already hold text (manual notes) are NOT overwritten and
+are listed at the end. Rows with a key but no PDFs get 0.
 
-A survey file such as 46654A1.json encodes RBD=4665, curso=4, letra=A, survey #1
-(RBD + curso digit + letra + number). Rows are matched on (RBD, Curso, Letra).
-Only files named like surveys are counted (rosters/reports are ignored).
+A survey PDF such as 46654A1.pdf encodes RBD=4665, curso=4, letra=A, survey #1
+(RBD + curso digit + letra + number); after rename_by_folio.py the name is the folio.
+Rosters/reports (Nomina, Reporte, Lista...) are ignored.
 
-Auth: shared Drive OAuth helper (scripts/download/drive_auth.py, scripts/.env).
-Prints rows with extracted surveys whose key is not in the sheet.
+Auth: full Drive scope token (~/.credentials/drive_uploader_full.json, created by
+scripts/download/itservicios/upload_pdfs_to_drive.py). Prints PDF groups whose key is
+not in the sheet.
 """
 import argparse
-import json
-from datetime import datetime
 import re
 import sys
 from collections import Counter
@@ -29,98 +27,85 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "scripts" / "download"))
+sys.path.insert(0, str(REPO / "scripts" / "extraction"))
 
-import openpyxl
 from googleapiclient.discovery import build
-from googleapiclient.http import MediaFileUpload
 from drive_auth import get_credentials
+from extract_all_surveys import is_survey_pdf
 
-FILE_ID = "1_KUUBbwbw32_9-DPpFgOmi3hdynHfaLe3YSsZNYmXXY"
-XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+FILE_ID = "12RAlJIxO0WfhVasOsnla9z-T5sUpdmkdz9utQoktBjw"
+SHEET_NAME = "Hoja 1"
+SCOPES = ["https://www.googleapis.com/auth/drive"]
+TOKEN = Path.home() / ".credentials" / "drive_uploader_full.json"
 SURVEY_RE = re.compile(r"^(\d+)(\d)([A-Z])(\d+)$")  # RBD, curso, letra, n
-COL_N = 14
-HEADER = "Encuestas extraídas"
-
-DEFAULT_JSON_DIR = REPO / "2026-09" / "pdfs"
-UPLOAD_SCOPES = ["https://www.googleapis.com/auth/drive.file"]
-UPLOAD_TOKEN = Path.home() / ".credentials" / "drive_uploader.json"
-DRIVE_NAME = "Planilla revisión encuestas - extraídas"
-SHEET_MIME = "application/vnd.google-apps.spreadsheet"
-
-DEFAULT_OUT = REPO / "2026-09" / "planilla_revision_encuestas.xlsx"
+COL_RBD, COL_CURSO, COL_LETRA, COL_OUT = 1, 7, 8, 14  # 0-based: B, H, I, O
+DEFAULT_PDF_DIR = REPO / "2026-09" / "pdfs"
 
 
-def count_extracted(json_dir: Path) -> Counter:
+def count_pdfs(pdf_dir: Path) -> Counter:
     counts = Counter()
-    for f in json_dir.rglob("*.json"):
-        # survey_id keeps the original id even after rename_by_folio.py renamed the file
-        try:
-            meta = json.loads(f.read_text(encoding="utf-8")).get("metadata") or {}
-        except (ValueError, OSError, AttributeError):
+    for f in pdf_dir.rglob("*.pdf"):
+        if not is_survey_pdf(f):
             continue
-        m = SURVEY_RE.match(str(meta.get("survey_id") or f.stem))
-        if m and "student_name" in meta:
+        m = SURVEY_RE.match(f.stem)
+        if m:
             rbd, curso, letra, _ = m.groups()
             counts[(int(rbd), int(curso), letra)] += 1
     return counts
 
 
-def download_sheet(dest: Path) -> None:
-    svc = build("drive", "v3", credentials=get_credentials())
-    data = svc.files().export_media(fileId=FILE_ID, mimeType=XLSX_MIME).execute()
-    dest.write_bytes(data)
-
-
-def upload_sheet(path: Path, folder_id=None) -> str:
-    """Upload the xlsx as a NEW Google Sheet (timestamped name). Returns its URL."""
-    svc = build("drive", "v3", credentials=get_credentials(scopes=UPLOAD_SCOPES, token_path=UPLOAD_TOKEN))
-    media = MediaFileUpload(str(path), mimetype=XLSX_MIME, resumable=False)
-    meta = {"name": f"{DRIVE_NAME} {datetime.now():%Y-%m-%d %H%M}", "mimeType": SHEET_MIME}
-    if folder_id:
-        meta["parents"] = [folder_id]
-    f = svc.files().create(body=meta, media_body=media, fields="id,webViewLink").execute()
-    return f["webViewLink"]
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--json-dir", type=Path, default=DEFAULT_JSON_DIR)
-    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    ap.add_argument("--no-upload", action="store_true", help="Skip the Google Drive upload")
-    ap.add_argument("--folder-id", help="Drive folder to upload into (default: My Drive root)")
+    ap.add_argument("--pdf-dir", type=Path, default=DEFAULT_PDF_DIR)
+    ap.add_argument("--file-id", default=FILE_ID)
+    ap.add_argument("--sheet", default=SHEET_NAME, help="Tab name (default: %(default)s)")
+    ap.add_argument("--dry-run", action="store_true", help="Show what would be written, change nothing")
     args = ap.parse_args()
 
-    counts = count_extracted(args.json_dir)
-    print(f"Counted {sum(counts.values())} extracted surveys in {len(counts)} rbd/curso/letra groups")
+    counts = count_pdfs(args.pdf_dir)
+    print(f"Counted {sum(counts.values())} survey PDFs in {len(counts)} rbd/curso/letra groups")
 
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    download_sheet(args.out)
-    wb = openpyxl.load_workbook(args.out)
-    ws = wb.active
+    svc = build("sheets", "v4", credentials=get_credentials(scopes=SCOPES, token_path=TOKEN))
+    rows = svc.spreadsheets().values().get(
+        spreadsheetId=args.file_id, range=f"'{args.sheet}'!A1:O",
+        valueRenderOption="UNFORMATTED_VALUE").execute().get("values", [])
 
-    ws.cell(row=1, column=COL_N, value=HEADER)
-    ws.cell(row=1, column=COL_N)._style = ws.cell(row=1, column=9)._style
-    seen, total = set(), 0
-    for r in range(2, ws.max_row + 1):
-        rbd, curso, letra = ws.cell(r, 1).value, ws.cell(r, 7).value, ws.cell(r, 8).value
-        if rbd is None or curso is None or not letra:
+    def cell(row, i):
+        return row[i] if i < len(row) else None
+
+    data, seen, total, kept = [], set(), 0, []
+    for r, row in enumerate(rows[1:], start=2):
+        rbd, curso, letra = cell(row, COL_RBD), cell(row, COL_CURSO), cell(row, COL_LETRA)
+        if rbd in (None, "") or curso in (None, "") or not letra:
             continue
         key = (int(rbd), int(curso), str(letra).strip().upper())
-        n = counts.get(key, 0)
-        ws.cell(r, COL_N, n)
         seen.add(key)
+        current = cell(row, COL_OUT)
+        if isinstance(current, str) and current.strip():
+            kept.append((r, key, current))   # manual note: leave it alone
+            continue
+        n = counts.get(key, 0)
         total += n
-    wb.save(args.out)
+        data.append({"range": f"'{args.sheet}'!O{r}", "values": [[n]]})
 
     unmatched = {k: v for k, v in counts.items() if k not in seen}
-    print(f"Saved {args.out}  (column N = '{HEADER}', total {total})")
+    print(f"{len(data)} rows to write in column O (total {total} PDFs matched)")
+    if kept:
+        print(f"Skipped {len(kept)} rows whose column O already has a note:")
+        for r, key, note in kept:
+            print(f"  row {r} {key}: {note[:60]!r} (PDFs: {counts.get(key, 0)})")
     if unmatched:
-        print(f"WARNING: {sum(unmatched.values())} extracted surveys not in the sheet:")
+        print(f"WARNING: {sum(unmatched.values())} PDFs in {len(unmatched)} groups not in the sheet:")
         for k, v in sorted(unmatched.items()):
             print(f"  RBD {k[0]} curso {k[1]} letra {k[2]}: {v}")
 
-    if not args.no_upload:
-        print(f"Drive: {upload_sheet(args.out, args.folder_id)}")
+    if args.dry_run:
+        print("Dry run: nothing written.")
+        return
+    svc.spreadsheets().values().batchUpdate(
+        spreadsheetId=args.file_id,
+        body={"valueInputOption": "RAW", "data": data}).execute()
+    print(f"Updated https://docs.google.com/spreadsheets/d/{args.file_id}/edit")
 
 
 if __name__ == "__main__":
