@@ -82,7 +82,10 @@ except ImportError:
 load_dotenv(Path(__file__).parent.parent / ".env")
 
 
-MODEL_ID = "claude-sonnet-5-5"
+MODEL_ID = "claude-haiku-5-5"
+# Second look: questions the first pass flagged as "Múltiples respuestas detectadas" are re-read by this model.
+# Haiku 5.5 does not apply the erased-mark / small-residual-mark rules reliably; Sonnet 5.5 does.
+RECHECK_MODEL = "claude-sonnet-5-5"
 
 # USD per million tokens, standard (synchronous) API. Batch API = 50% off all of these. Prompt-cache writes cost
 # 1.25x input (5-min TTL) or 2x (1-hour TTL); cache reads cost 0.1x input. Thinking tokens are billed as output.
@@ -154,6 +157,33 @@ def validate_rut(rut: str) -> bool:
     return dv == expected
 
 
+# The form variant is set by the printed header ("ESTUDIANTES 4° - 5°", "5° - 6°", "6° - 7°", "7° - 8°"), NOT by the
+# school folder: Liceo La Asunción's 5th and 6th grades use the 5° - 6° form, other schools' use 4° - 5° / 6° - 7°.
+# Layout by PDF length: 5 pages = 50 questions (4° - 5°, 5° - 6°); 6+ pages = 68 questions (6° - 7°, 7° - 8°; some
+# sheets carry a second cover / consent / repeated pages). Both A and B exist for each grade range.
+FORM_VARIANTS = {50: ["4° - 5°", "5° - 6°"], 68: ["6° - 7°", "7° - 8°"]}
+
+
+def form_layout(pdf_path) -> Dict:
+    """total_questions, scale_1_end, the possible grade ranges and a fallback range, from the PDF page count
+    (the folder name only picks the fallback range)."""
+    try:
+        pages = pdf2image.pdfinfo_from_path(str(pdf_path))["Pages"]
+    except Exception:
+        pages = None
+    m = re.match(r"^(\d)([A-Z])$", Path(pdf_path).parent.name)
+    grade = int(m.group(1)) if m else None
+    if pages is not None:
+        wide = pages >= 6
+    else:                                   # unreadable PDF: fall back to the folder's grade
+        wide = grade is not None and grade >= 6
+    total = 68 if wide else 50
+    default = ({6: "6° - 7°", 7: "6° - 7°", 8: "7° - 8°"}.get(grade) or "6° - 7°") if wide else \
+              ("5° - 6°" if grade == 6 else "4° - 5°")
+    return {"total_questions": total, "scale_1_end": 49 if wide else 31, "options": FORM_VARIANTS[total],
+            "default_range": default, "pages": pages}
+
+
 class SurveyExtractor:
     """Extracts survey data from PDF files using Claude API."""
 
@@ -220,15 +250,9 @@ class SurveyExtractor:
 
         filename_without_ext = Path(pdf_path).stem
 
-        # Folder name is the single source of truth for grade/section
-        folder_name = Path(pdf_path).parent.name
-        folder_match = re.match(r'^(\d)([A-Z])$', folder_name)
-        grade_folder = (folder_match.group(1) + "°") if folder_match else None
-
-        if grade_folder in ("6°", "7°"):
-            grade_range, total_questions, scale_1_end, scale_2_start = "6° - 7°", 68, 49, 50
-        else:
-            grade_range, total_questions, scale_1_end, scale_2_start = "4° - 5°", 50, 31, 32
+        lay = form_layout(pdf_path)
+        grade_range, total_questions, scale_1_end = lay["default_range"], lay["total_questions"], lay["scale_1_end"]
+        options = " or ".join(f'"{r}"' for r in lay["options"])
 
         rules_path = Path(__file__).parent.parent.parent / ".claude" / "extraction_rules.md"
         extraction_rules = rules_path.read_text(encoding="utf-8")
@@ -236,10 +260,13 @@ class SurveyExtractor:
         # NOTE: the survey_id/filename is deliberately NOT given to the model (Python injects it). When it was,
         # the model copied it into `folio` for scans that have no folio printed.
         context = f"""## Task Context
-- grade_range: "{grade_range}" — use this exact value, do NOT read it from the PDF
+- form_grade_range: read it from the header band of page 1; for this PDF it is {options}
 - total_questions: {total_questions}
-- Scale 1 (Certainty) applies to questions 1–{scale_1_end}
-- Scale 2 (Frequency) applies to questions {scale_2_start}–{total_questions}
+- The order of the two scales depends on the form type printed at the top of page 1:
+  - TEST-A: Scale 1 (Certainty) applies to questions 1–{scale_1_end}, then Scale 2 (Frequency) to questions {scale_1_end + 1}–{total_questions}
+  - TEST-B: Scale 2 (Frequency) applies to questions 1–19, then Scale 1 (Certainty) to questions 20–{total_questions}
+  - Column titles: Scale 1 (Certainty) = No es cierto / Poco cierto / Bastante cierto / Muy cierto; Scale 2 (Frequency) = Nunca / Rara vez / A veces / Siempre. They are identical in every grade range
+  - Always confirm with the header band of the table that contains each question
 - extraction_date: "{datetime.now().strftime('%Y-%m-%d')}"
 
 The extraction rules are in the system prompt. Extract the survey shown in the images above."""
@@ -258,7 +285,7 @@ The extraction rules are in the system prompt. Extract the survey shown in the i
         if self.effort:
             params["output_config"] = {"effort": self.effort}
         ctx = {"pdf_path": str(pdf_path), "survey_id": filename_without_ext, "grade_range": grade_range,
-               "total_questions": total_questions}
+               "total_questions": total_questions, "options": lay["options"]}
         return params, ctx
 
     @staticmethod
@@ -276,10 +303,9 @@ The extraction rules are in the system prompt. Extract the survey shown in the i
     @staticmethod
     def context_for(pdf_path: str) -> Dict:
         """The per-survey context (same rules as prepare_request) without rendering images."""
-        grade = re.match(r'^(\d)([A-Z])$', Path(pdf_path).parent.name)
-        wide = bool(grade) and grade.group(1) in ("6", "7")
-        return {"pdf_path": str(pdf_path), "survey_id": Path(pdf_path).stem,
-                "grade_range": "6° - 7°" if wide else "4° - 5°", "total_questions": 68 if wide else 50}
+        lay = form_layout(pdf_path)
+        return {"pdf_path": str(pdf_path), "survey_id": Path(pdf_path).stem, "grade_range": lay["default_range"],
+                "total_questions": lay["total_questions"], "options": lay["options"]}
 
     SCALE_1 = ["No es cierto", "Poco cierto", "Bastante cierto", "Muy cierto"]
     SCALE_2 = ["Nunca", "Rara vez", "A veces", "Siempre"]
@@ -348,6 +374,29 @@ The extraction rules are in the system prompt. Extract the survey shown in the i
             r["answer"], r["notes"] = new_answer, new_note
         return changed
 
+    HANDWRITTEN_REASONS = {"student_run": "rut llenado a mano", "student_name": "nombre llenado a mano",
+                           "student_gender": "sexo llenado a mano", "other": "anotación manuscrita fuera de los campos"}
+
+    @staticmethod
+    def add_review_flags(meta: Dict, responses: List[Dict]) -> None:
+        """Set meta["revisar"] (list of reasons a person should look at this survey; [] = none) and
+        meta["revisar_preguntas"] (questions with an unusual mark). Reasons, in this order:
+        "marca encontrada" (a question with a tiny trace, multiple marks, a blurry-only mark or a label mismatch),
+        "rut llenado a mano", "nombre llenado a mano", "sexo llenado a mano", "anotación manuscrita fuera de los campos".
+        Handwritten reasons come from the model's `handwritten_fields` (ignored if it is absent)."""
+        unusual = []
+        for r in responses:
+            note = str(r.get("notes") or "")
+            if r.get("faint_columns") or note.startswith(("Inválido", "Respuesta borrosa", "Revisar", "Marca tenue")):
+                unusual.append(str(r.get("question")))
+        reasons = ["marca encontrada"] if unusual else []
+        hw = meta.get("handwritten_fields")
+        if isinstance(hw, list):
+            meta["handwritten_fields"] = [f for f in SurveyExtractor.HANDWRITTEN_REASONS if f in hw]
+            reasons += [SurveyExtractor.HANDWRITTEN_REASONS[f] for f in meta["handwritten_fields"]]
+        meta["revisar"] = reasons
+        meta["revisar_preguntas"] = unusual
+
     @staticmethod
     def build_survey_data(response_text: str, ctx: Dict, usage, batch: bool = False) -> Optional[Dict]:
         """Parse the model's JSON and inject everything Python already knows."""
@@ -361,7 +410,9 @@ The extraction rules are in the system prompt. Extract the survey shown in the i
         survey_data = json.loads(json_match.group(0))
         meta = survey_data.get("metadata", {})
         meta["survey_id"] = filename_without_ext
-        meta["grade_range"] = ctx["grade_range"]
+        read = meta.get("form_grade_range")
+        meta["form_grade_range"] = read if read in ctx.get("options", []) else None   # model-read header, validated
+        meta["grade_range"] = meta["form_grade_range"] or ctx["grade_range"]
         meta["extraction_date"] = datetime.now().strftime("%Y-%m-%d")
         meta["total_questions"] = ctx["total_questions"]
         meta["school_name"] = Path(pdf_path).parent.parent.name
@@ -385,8 +436,85 @@ The extraction rules are in the system prompt. Extract the survey shown in the i
         scale_1_end = 49 if ctx["total_questions"] == 68 else 31
         survey_data["metadata"]["mark_rule_overrides"] = SurveyExtractor.enforce_mark_rule(
             survey_data.get("responses", []), scale_1_end)
+        SurveyExtractor.add_review_flags(survey_data["metadata"], survey_data.get("responses", []))
         survey_data["extraction_usage"] = build_usage(usage, batch=batch)
         return survey_data
+
+    recheck_enabled = True
+
+    @staticmethod
+    def multiple_mark_questions(responses: List[Dict]) -> List[str]:
+        """Questions invalid because of 2+ CLEAR marks (not tiny traces, not blank)."""
+        return [str(r.get("question")) for r in responses
+                if r.get("answer") is None and isinstance(r.get("marked_columns"), list)
+                and len(r["marked_columns"]) >= 2
+                and str(r.get("notes") or "").startswith("Inválido: Múltiples respuestas detectadas")]
+
+    def recheck_params(self, pdf_path: str, qs: List[str]) -> Optional[Dict]:
+        """Messages API params for the second look at ONLY questions `qs` with RECHECK_MODEL (the page images
+        are sent again, the instruction asks for just those rows). cache_ttl 1h so a batch shares the rules."""
+        prepared = self.prepare_request(pdf_path, cache_ttl="1h")
+        if not prepared:
+            return None
+        params, _ctx = prepared
+        params["model"] = RECHECK_MODEL
+        task = (f"## Re-check task\nA first pass read questions {', '.join(qs)} as having several marks. "
+                f"Look again ONLY at the rows with those question numbers and apply the rules in the system "
+                f"prompt to each one, in particular the erased-looking mark and small residual mark rules. "
+                f"Reply with ONLY this JSON, one object per requested question, and nothing else (no "
+                f"metadata, no other questions):\n"
+                f'{{"responses": [{{"question": "N", "answer": 1, "marked_columns": [1], "faint_columns": [], '
+                f'"marked_labels": ["..."], "notes": ""}}]}}')
+        params["messages"][0]["content"].append({"type": "text", "text": task})
+        return params
+
+    def apply_recheck(self, data: Dict, qs: List[str], message, batch: bool = False) -> None:
+        """Merge the re-check reply into `data`: each returned row goes through enforce_mark_rule and replaces the
+        first-pass row only if it now has an answer (then `recheck` = {model, before}); everything else is kept."""
+        text = self.response_text(message)
+        m = re.search(r'\{[\s\S]*\}', text)
+        new_rows = {str(r.get("question")): r for r in json.loads(m.group(0)).get("responses", [])} if m else {}
+        changed = []
+        for row in data["responses"]:
+            q = str(row.get("question"))
+            new = new_rows.get(q)
+            if q not in qs or not new:
+                continue
+            before = {"answer": row.get("answer"), "marked_columns": row.get("marked_columns")}
+            cand = {k: new[k] for k in ("marked_columns", "faint_columns", "marked_labels", "notes", "answer")
+                    if k in new}
+            self.enforce_mark_rule([cand])
+            if cand.get("answer") is not None:
+                row.update(cand)
+                row["recheck"] = {"model": RECHECK_MODEL, "before": before}
+                changed.append(q)
+        u = build_usage(message.usage, model=RECHECK_MODEL, batch=batch)
+        data["recheck_usage"] = u
+        data["metadata"]["recheck"] = {"questions": qs, "resolved": changed, "model": RECHECK_MODEL}
+        self.add_review_flags(data["metadata"], data["responses"])
+        print(f"  ↻ recheck {RECHECK_MODEL}: {len(qs)} question(s) re-read, {len(changed)} resolved "
+              f"({', '.join(changed) or 'none'}), ${u['cost_usd']:.4f}")
+
+    def recheck_multiple(self, data: Dict, pdf_path: str) -> Dict:
+        """Synchronous second look (single files and --sync runs) at ONLY the questions flagged
+        "Múltiples respuestas detectadas". Batch runs use submit_recheck_batches instead (50% cheaper).
+        Failures keep the first-pass result."""
+        if not self.recheck_enabled or not data:
+            return data
+        qs = self.multiple_mark_questions(data.get("responses", []))
+        if not qs:
+            return data
+        try:
+            params = self.recheck_params(pdf_path, qs)
+            if not params:
+                return data
+            call = dict(params)
+            if "output_config" in call:
+                call["extra_body"] = {"output_config": call.pop("output_config")}
+            self.apply_recheck(data, qs, self.client.messages.create(**call))
+        except Exception as e:                      # never lose the first-pass extraction over a failed recheck
+            print(f"  ⚠ recheck failed ({e}); keeping first-pass answers")
+        return data
 
     def extract_survey_data(self, pdf_path: str, max_retries: int = 3) -> Optional[Dict]:
         """Extract survey data from a PDF file (synchronous API) with retry logic."""
@@ -404,7 +532,8 @@ The extraction rules are in the system prompt. Extract the survey shown in the i
                     if "output_config" in call_params:   # older SDKs (<0.76) don't know this parameter
                         call_params["extra_body"] = {"output_config": call_params.pop("output_config")}
                     message = self.client.messages.create(**call_params)
-                    return self.build_survey_data(self.response_text(message), ctx, message.usage)
+                    data = self.build_survey_data(self.response_text(message), ctx, message.usage)
+                    return self.recheck_multiple(data, pdf_path)
                 except anthropic.RateLimitError:
                     wait_time = (2 ** attempt) * 5  # Exponential backoff: 5s, 10s, 20s
                     print(f"⚠️  Rate limit hit. Waiting {wait_time}s before retry {attempt + 1}/{max_retries}...")
@@ -614,6 +743,50 @@ def submit_batches(extractor: "SurveyExtractor", base_dir: str, pending: List[Tu
     return submitted
 
 
+def submit_recheck_batches(extractor: "SurveyExtractor", base_dir: str) -> int:
+    """Second Batches API job: re-read, with RECHECK_MODEL, only the questions each collected survey had flagged
+    as "Múltiples respuestas detectadas" (50% cheaper than synchronous calls). Candidates were recorded in the
+    state file while collecting. Returns the number of surveys submitted."""
+    state = _load_state(base_dir)
+    cands = [p for p in dict.fromkeys(state.get("recheck_candidates", [])) if Path(p).with_suffix(".json").exists()]
+    state["recheck_candidates"] = []
+    _save_state(base_dir, state)
+    if not cands:
+        return 0
+    chunk: List[Dict] = []
+    items: Dict[str, str] = {}
+    size = submitted = 0
+
+    def flush():
+        nonlocal chunk, items, size, submitted
+        if not chunk:
+            return
+        batch = extractor.client.messages.batches.create(requests=chunk)
+        state["batches"].append({"id": batch.id, "created": datetime.now().isoformat(timespec="seconds"),
+                                 "items": items, "collected": False, "mode": "recheck"})
+        _save_state(base_dir, state)
+        submitted += len(chunk)
+        print(f"  submitted recheck batch {batch.id}: {len(chunk)} surveys ({submitted}/{len(cands)})", flush=True)
+        chunk, items, size = [], {}, 0
+
+    for pdf in cands:
+        data = json.loads(Path(pdf).with_suffix(".json").read_text(encoding="utf-8"))
+        qs = SurveyExtractor.multiple_mark_questions(data.get("responses", []))
+        params = extractor.recheck_params(pdf, qs) if qs else None
+        if not params:
+            continue
+        req_size = sum(len(b["source"]["data"]) for b in params["messages"][0]["content"] if b["type"] == "image")
+        if chunk and (size + req_size > BATCH_MAX_BYTES or len(chunk) >= BATCH_MAX_REQUESTS):
+            flush()
+        cid = f"s{state['next_id']:07d}"
+        state["next_id"] += 1
+        chunk.append({"custom_id": cid, "params": params})
+        items[cid] = pdf
+        size += req_size
+    flush()
+    return submitted
+
+
 def collect_batches(extractor: "SurveyExtractor", base_dir: str, force: bool = False) -> Tuple[int, bool]:
     """Write JSONs for finished batches. Returns (saved_count, all_done)."""
     state = _load_state(base_dir)
@@ -639,6 +812,21 @@ def collect_batches(extractor: "SurveyExtractor", base_dir: str, force: bool = F
                 failed += 1
                 print(f"  ✗ {Path(pdf).name}: {result.result.type}")
                 continue
+            if b.get("mode") == "recheck":
+                try:
+                    data = json.loads(json_path.read_text(encoding="utf-8"))
+                    qs = SurveyExtractor.multiple_mark_questions(data["responses"])
+                    extractor.apply_recheck(data, qs, result.result.message, batch=True)
+                    if extractor.save_survey_json(data, str(json_path)):
+                        saved += 1
+                        cost += data["recheck_usage"]["cost_usd"]
+                        tokens += data["recheck_usage"]["total_tokens"]
+                    else:
+                        failed += 1
+                except Exception as e:
+                    failed += 1
+                    print(f"  ✗ {Path(pdf).name}: recheck {e}")
+                continue
             refresh = b.get("mode") == "refresh"
             if json_path.exists() and not force and not refresh:
                 continue
@@ -650,6 +838,8 @@ def collect_batches(extractor: "SurveyExtractor", base_dir: str, force: bool = F
                 failed += 1
                 print(f"  ✗ {Path(pdf).name}: {e}")
                 continue
+            if data and extractor.recheck_enabled and extractor.multiple_mark_questions(data.get("responses", [])):
+                state.setdefault("recheck_candidates", []).append(pdf)   # re-read later in one cheaper batch
             if data and refresh:
                 # keep everything already in the JSON (metadata, folio, rename provenance); replace answers only
                 try:
@@ -660,7 +850,11 @@ def collect_batches(extractor: "SurveyExtractor", base_dir: str, force: bool = F
                     continue
                 existing["responses"] = data["responses"]
                 existing["reextraction_usage"] = data["extraction_usage"]
+                if "recheck_usage" in data:
+                    existing["recheck_usage"] = data["recheck_usage"]
+                    existing.setdefault("metadata", {})["recheck"] = data["metadata"].get("recheck")
                 existing.setdefault("metadata", {})["responses_refreshed"] = datetime.now().strftime("%Y-%m-%d")
+                SurveyExtractor.add_review_flags(existing["metadata"], existing["responses"])
                 data = existing
                 data["extraction_usage"] = existing.get("extraction_usage", data["reextraction_usage"])
                 u = data["reextraction_usage"]
@@ -785,6 +979,9 @@ def main():
     parser.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"],
                         help="Reasoning effort for the model (default: the model's own default, high). "
                              "Lower = cheaper and faster")
+    parser.add_argument("--no-recheck", action="store_true",
+                        help=f"Skip the second look: by default questions read as \"Múltiples respuestas detectadas\" "
+                             f"are re-read alone with {RECHECK_MODEL}")
     parser.add_argument("--sync", action="store_true",
                         help=f"Force the synchronous API even when more than {BATCH_AUTO_THRESHOLD} surveys are pending "
                              "(by default big folders use the Batches API, 50%% cheaper)")
@@ -793,6 +990,7 @@ def main():
 
     args = parser.parse_args()
     SurveyExtractor.effort = args.effort
+    SurveyExtractor.recheck_enabled = not args.no_recheck
     ACTIVE_MODEL = args.model or MODEL_ID
 
     if args.test:
@@ -831,6 +1029,13 @@ def main():
         if args.collect or args.wait:
             while True:
                 _saved, done = collect_batches(extractor, args.target, force=args.force)
+                if done and extractor.recheck_enabled:
+                    n_re = submit_recheck_batches(extractor, args.target)
+                    if n_re:
+                        print(f"Submitted a recheck batch for {n_re} surveys with multiple marks "
+                              f"({RECHECK_MODEL}, batch pricing)." + ("" if args.wait else
+                              f" Collect later with: extract_all_surveys.py {args.target} --collect"))
+                        done = False
                 if done or not args.wait:
                     break
                 time.sleep(60)
@@ -851,6 +1056,7 @@ def main():
         existing["responses"] = data["responses"]
         existing["reextraction_usage"] = data["extraction_usage"]
         existing.setdefault("metadata", {})["responses_refreshed"] = datetime.now().strftime("%Y-%m-%d")
+        SurveyExtractor.add_review_flags(existing["metadata"], existing["responses"])
         extractor.save_survey_json(existing, str(js))
         u = data["extraction_usage"]
         print(f"✓ Refreshed responses in {js.name} ({u['total_tokens']} tokens, ${u['cost_usd']:.4f}); metadata kept")

@@ -7,13 +7,16 @@ Reads IT_SERVICIOS_KEY from the environment or <repo>/.env.
 
 Safe to run repeatedly: files already present with a matching SHA-256 are
 skipped; downloads go to a .part file, are SHA-256 verified, then renamed.
+Also writes <OUT_DIR>/.comentarios.json (comment text + date per file).
 Never deletes anything. Exit code 1 if any file failed.
 """
-import hashlib, json, os, ssl, sys, time, urllib.error, urllib.request
+import hashlib, http.client, json, os, ssl, sys, threading, time, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 BASE = "https://box.itservicios.cl/api/v1"
 REPO = Path(__file__).resolve().parents[3]
+WORKERS = 4  # parallel downloads; request starts are still paced to <120/min
 
 
 def load_key():
@@ -67,8 +70,15 @@ def sha256(path):
 def list_files():
     files, page = [], 1
     while True:
-        with req(f"{BASE}/archivos?tipo=pdf&por_pagina=100&pagina={page}") as r:
-            d = json.load(r)
+        for i in range(6):
+            try:
+                with req(f"{BASE}/archivos?tipo=pdf&por_pagina=100&pagina={page}") as r:
+                    d = json.load(r)
+                break
+            except (http.client.HTTPException, json.JSONDecodeError, ConnectionError, TimeoutError):
+                if i == 5:
+                    raise
+                time.sleep(5 * (i + 1))
         files += d["archivos"]
         if not d["archivos"] or len(files) >= d["total"]:
             return files
@@ -94,7 +104,18 @@ def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "2026-09" / "pdfs"
     files = list_files()
     renames = load_renames(out)
+    # Comments left by itservicios on each file (API fields comentario / comentario_fecha).
+    # Rewritten on every run from the live listing, keyed by the server path.
+    comments = {
+        "/".join([safe(x) for x in a["ruta_carpeta"].split(" / ")] + [safe(a["nombre"])]): {
+            "id": a["id"], "comentario": a["comentario"], "comentario_fecha": a.get("comentario_fecha"),
+            "sha256": a["sha256"], "paginas": a.get("paginas")}
+        for a in files if a.get("comentario")}
+    out.mkdir(parents=True, exist_ok=True)
+    (out / ".comentarios.json").write_text(json.dumps(comments, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"comments saved: {len(comments)} -> {out / '.comentarios.json'}")
     ok = skip = bad = 0
+    todo = []
     for a in files:
         d = out.joinpath(*[safe(s) for s in a["ruta_carpeta"].split(" / ")])
         d.mkdir(parents=True, exist_ok=True)
@@ -107,21 +128,39 @@ def main():
         if dest.exists() and sha256(dest) == a["sha256"]:
             skip += 1
             continue
+        todo.append((a, dest))
+
+    gate, last = threading.Lock(), [0.0]
+
+    def pace():  # global limit: one request start every 0.6 s (<120 req/min) across all workers
+        with gate:
+            wait = last[0] + 0.6 - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            last[0] = time.monotonic()
+
+    def fetch(a, dest):
         tmp = dest.with_name(dest.name + ".part")
         try:
+            pace()
             with req(a["descargar"]) as r, open(tmp, "wb") as f:
                 while c := r.read(1 << 20):
                     f.write(c)
             if sha256(tmp) != a["sha256"]:
                 raise RuntimeError("sha256 mismatch")
             os.replace(tmp, dest)  # also replaces a changed file of same name
-            ok += 1
-            print("downloaded", dest.relative_to(out))
+            print("downloaded", dest.relative_to(out), flush=True)
+            return True
         except Exception as e:
-            bad += 1
             tmp.unlink(missing_ok=True)
-            print(f"FAIL id={a['id']} {a['nombre']}: {e}", file=sys.stderr)
-        time.sleep(0.6)  # stay under 120 req/min
+            print(f"FAIL id={a['id']} {a['nombre']}: {e}", file=sys.stderr, flush=True)
+            return False
+
+    print(f"to download: {len(todo)} (skipped {skip}), {WORKERS} workers", flush=True)
+    with ThreadPoolExecutor(WORKERS) as ex:
+        for res in ex.map(lambda t: fetch(*t), todo):
+            ok += res
+            bad += not res
     print(f"{time.strftime('%F %T')} listed={len(files)} downloaded={ok} skipped={skip} failed={bad}")
     sys.exit(1 if bad else 0)
 

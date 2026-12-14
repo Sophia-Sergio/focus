@@ -75,6 +75,20 @@ textarea{width:100%;min-height:60px;font:inherit;padding:8px;border-radius:8px;b
 .answers{max-height:60vh;overflow:auto}
 kbd{font:11px ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted)}
 .hint{color:var(--muted);font-size:12px;padding:0 14px 12px}
+details.card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;user-select:none}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▸";display:inline-block;transition:transform .15s}
+details.card[open]>summary::before{transform:rotate(90deg)}
+details.card[open]>summary{border-bottom:1px solid var(--line)}
+details.card>summary:hover{color:var(--ink)}
+summary .sum{text-transform:none;letter-spacing:0;color:var(--ink);font-size:14px}
+summary .chips{padding:0;margin-left:auto;text-transform:none;letter-spacing:0;font-weight:400}
+.pgimg{position:relative;margin-bottom:14px}.pgimg:last-child{margin-bottom:0}
+.pgtag{position:absolute;top:8px;left:8px;z-index:1;background:var(--panel);color:var(--muted);font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--line)}
+.scan img{aspect-ratio:auto 935/1210}
+tr.pg td{background:var(--row);color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;border-top:2px solid var(--accent);padding:6px 14px}
+tr.pg.on td{background:var(--accent);color:var(--accent-ink)}
+tr.act:not(.pg):not(.nul) td{background:color-mix(in srgb,var(--accent) 9%,transparent)}
 </style>
 """
 
@@ -98,15 +112,13 @@ BODY = r"""<header>
   </section>
   <section class="card">
     <h2>Escaneo</h2>
-    <div class="tabs" id="tabs"></div>
     <div class="scan" id="scan"></div>
   </section>
   <div class="right">
-    <section class="card">
-      <h2>Datos extraídos</h2>
+    <details class="card" id="datos">
+      <summary><span>Datos extraídos</span><span class="sum" id="sum"></span><span class="chips" id="chips"></span></summary>
       <dl class="meta" id="meta"></dl>
-      <div class="chips" id="chips"></div>
-    </section>
+    </details>
     <section class="card">
       <h2>Respuestas</h2>
       <div class="answers"><table><thead><tr><th>#</th><th>Respuesta</th><th>Pregunta / notas</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -137,9 +149,10 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const st = s => state[s.id] || {};
 
+// TEST-A: certainty (SC1) first, up to scale1_end, then frequency (SC2). TEST-B: frequency first (questions 1-19), then certainty.
 function label(s, q) {
-  const sc = q <= s.scale1_end ? SC1 : SC2;
-  return sc;
+  if (s.meta.type === "TEST-B") return q <= 19 ? SC2 : SC1;
+  return q <= s.scale1_end ? SC1 : SC2;
 }
 function render() {
   const s = S[idx], r = st(s);
@@ -150,8 +163,8 @@ function render() {
   $("prev").disabled = idx === 0; $("next").disabled = idx === S.length - 1;
   $("jump").value = idx;
   // pages
-  $("tabs").innerHTML = s.pages.map((p, i) => `<button class="${i === page ? "on" : ""}" data-p="${i}">Pág. ${i + 1}</button>`).join("") + `<button data-p="all" class="${page === "all" ? "on" : ""}">Todas</button>`;
-  $("scan").innerHTML = (page === "all" ? s.pages : [s.pages[page]]).map(p => `<img loading="lazy" src="${p}" alt="">`).join("");
+  $("scan").innerHTML = s.pages.map((p, i) => `<div class="pgimg" data-i="${i}"><span class="pgtag">Pág. ${i + 1}</span><img loading="lazy" src="${p}" alt=""></div>`).join("");
+  $("scan").querySelectorAll("img").forEach(im => { im.onload = syncAnswers; });
   $("scan").scrollTop = 0;
   // meta
   const m = s.meta, rows = [
@@ -161,24 +174,81 @@ function render() {
     ["Sexo", ({1:"Hombre",2:"Mujer",3:"Prefiero no decir"})[m.student_gender] ?? "—"],
     ["Edad", esc(m.student_age ?? "—")], ["Fecha", esc(m.date ?? "—")], ["Tipo", esc(m.type ?? "—")],
     ["Cursos / rango", esc((m.school_name || "") + " · " + (m.grade_folder || "") + " · " + (m.grade_range || ""))],
+    ...(s.usage ? [["Modelo", esc(s.usage.model || "—")], ["Costo", usd(s)]] : []),
   ];
-  $("meta").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  $("sum").textContent = m.student_name || ""; $("meta").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
   const nulls = s.responses.filter(x => x.answer == null).length;
   const chips = [
     m.folio_printed ? ["Folio impreso", "ok"] : ["Sin folio impreso", "warn"],
     m.valid_rut ? ["RUN válido", "ok"] : ["RUN no válido / vacío", "warn"],
     nulls ? [`${nulls} sin respuesta válida`, "bad"] : ["50 respuestas OK".replace("50", s.responses.length), "ok"],
+    ...(m.recheck ? [[`Repaso ${esc(m.recheck.model || "")}: ${m.recheck.resolved.length} de ${m.recheck.questions.length} resueltas`, m.recheck.resolved.length ? "ok" : "warn"]] : []),
+    ...(m.revisar || []).map(r => ["Revisar: " + r + (r === "marca encontrada" && (m.revisar_preguntas || []).length ? " (P" + m.revisar_preguntas.join(", P") + ")" : ""), "warn"]),
   ];
   $("chips").innerHTML = chips.map(([t, c]) => `<span class="chip ${c}">${t}</span>`).join("");
   // answers
   $("rows").innerHTML = s.responses.map(x => {
+    const hdr = groupHeader(s, +x.question);
     const q = +x.question, sc = label(s, q), a = x.answer;
-    return `<tr class="${a == null ? "nul" : ""}"><td class="q">${q}</td><td class="a"><span class="ans">${a ?? "—"}</span>${a != null ? sc[a - 1] : ""}</td><td>${x.notes ? `<span class="note">${esc(x.notes)}</span>` : ""}</td></tr>`;
+    return hdr + `<tr class="${a == null ? "nul" : ""}"><td class="q">${q}</td><td class="a"><span class="ans">${a ?? "—"}</span>${a != null ? sc[a - 1] : ""}</td><td>${x.notes ? `<span class="note">${esc(x.notes)}</span>` : ""}${recheckTag(s, x)}</td></tr>`;
   }).join("");
   // review
   $("note").value = r.note || "";
   $("markok").style.outline = r.status === "ok" ? "2px solid var(--ok)" : "";
   $("markflag").style.outline = r.status === "flag" ? "2px solid var(--warn)" : "";
+  syncAnswers();
+}
+// First question printed on each scanned page (page 1 is the cover), keyed by "type|number of pages". Checked by eye on the scans.
+// 4A: 5 pages, 50 questions. 6A: 6 pages, 68 questions (TEST-A starts with the agreement scale, TEST-B with the frequency scale).
+const PAGE_STARTS = {
+  "TEST-A|5": [1, 17, 32, 42], "TEST-B|5": [1, 16, 26, 41],
+  "TEST-A|6": [1, 17, 32, 47, 60], "TEST-B|6": [1, 16, 26, 41, 56],
+  "TEST-B|8": [1, 16, 26, 41, 56],
+  "TEST-A|8": [1, 17, 32, 47, 60],  // 7°-8° sheet with a second cover and the consent page first: questions start on page 4  // 7°-8° sheet with a blank page and a repeated 56-68 sheet at the end
+};
+const PAGE_OFFSET = { "TEST-A|8": 2 };   // scanned pages before the first question page, beyond the usual cover
+function pageOffset(s) { return PAGE_OFFSET[s.meta.type + "|" + s.pages.length] || 0; }
+function pageStarts(s) { return PAGE_STARTS[s.meta.type + "|" + s.pages.length] || null; }
+function groupHeader(s, q) {
+  const st = pageStarts(s); if (!st) return "";
+  const k = st.indexOf(q); if (k < 0) return "";
+  const end = (st[k + 1] ?? s.responses.length + 1) - 1;
+  return `<tr class="pg" data-pg="${k + 1 + pageOffset(s)}"><td colspan="3">Pág. ${k + 2 + pageOffset(s)} · preguntas ${q}–${end}</td></tr>`;
+}
+// Keep the answers panel in step with the scan: the page at the reference line picks the group; position inside the page maps to position inside the group.
+function syncAnswers() {
+  const sc = $("scan"), box = document.querySelector(".answers");
+  const imgs = [...sc.querySelectorAll(".pgimg")], heads = [...box.querySelectorAll("tr.pg")];
+  if (!imgs.length) return;
+  const ref = sc.clientHeight * 0.3, scTop = sc.getBoundingClientRect().top;
+  let cur = imgs[0], t = 0;
+  for (const im of imgs) { const r = im.getBoundingClientRect(), rel = r.top - scTop; if (rel <= ref) { cur = im; t = Math.min(1, Math.max(0, (ref - rel) / (r.height || 1))); } }
+  const idx = +cur.dataset.i;
+  let g = -1;
+  box.querySelectorAll("#rows tr").forEach(tr => { if (tr.classList.contains("pg")) { g = +tr.dataset.pg; tr.classList.toggle("on", g === idx); } else tr.classList.toggle("act", g === idx); });
+  if (!heads.length) return;
+  const bTop = box.getBoundingClientRect().top - box.scrollTop;
+  // Pages without a group of their own (blank or repeated sheets after the last group) stay on the last group, at its end.
+  const prior = heads.filter(h => +h.dataset.pg <= idx), head = prior[prior.length - 1];
+  if (!head) { box.scrollTop = 0; return; }
+  if (+head.dataset.pg < idx) t = 1;
+  const thH = box.querySelector("thead").offsetHeight;
+  const y = head.getBoundingClientRect().top - bTop;
+  const next = heads.find(h => +h.dataset.pg === +head.dataset.pg + 1);
+  const end = next ? next.getBoundingClientRect().top - bTop : box.querySelector("table").offsetHeight;
+  box.scrollTop = y - thH + t * Math.max(0, end - y + thH - box.clientHeight);
+}
+let syncTick = false;
+function recheckTag(s, x) {
+  const rc = s.meta.recheck;
+  if (x.recheck) return ` <span class="chip ok" title="Antes: ${esc(JSON.stringify(x.recheck.before))}">↻ corregida por ${esc((x.recheck.model || "").replace("claude-", ""))} (antes: múltiples en ${((x.recheck.before || {}).marked_columns || []).join(" y ")})</span>`;
+  if (rc && (rc.questions || []).includes(String(x.question))) return ` <span class="chip warn">↻ repasada con ${esc((rc.model || "").replace("claude-", ""))}, sigue inválida</span>`;
+  return "";
+}
+function usd(s) {
+  const a = s.usage.cost_usd || 0, b = s.reusage ? s.reusage.cost_usd || 0 : 0, c = s.recheck ? s.recheck.cost_usd || 0 : 0;
+  const mut = t => ` <span style="color:var(--muted)">(${t})</span>`;
+  return "$" + (a + b + c).toFixed(4) + mut(`extracción $${a.toFixed(4)}` + (b ? ` + re-extracción $${b.toFixed(4)}` : "") + (c ? ` + repaso $${c.toFixed(4)}${s.recheck.model ? " " + esc(s.recheck.model) : ""}` : ""));
 }
 function go(i) { idx = Math.max(0, Math.min(S.length - 1, i)); page = 0; render(); }
 function setStatus(v, advance) {
@@ -195,7 +265,7 @@ $("markok").onclick = () => setStatus("ok", true);
 $("markflag").onclick = () => { setStatus("flag", false); $("note").focus(); };
 $("clear").onclick = () => { delete state[S[idx].id]; save(); fillJump(); render(); };
 $("note").oninput = () => { const s = S[idx]; state[s.id] = {...st(s), note: $("note").value}; save(); };
-$("tabs").onclick = e => { const b = e.target.closest("button"); if (b) { page = b.dataset.p === "all" ? "all" : +b.dataset.p; render(); } };
+$("scan").addEventListener("scroll", () => { if (syncTick) return; syncTick = true; requestAnimationFrame(() => { syncTick = false; syncAnswers(); }); });
 $("scan").onclick = e => { if (e.target.tagName === "IMG") $("scan").classList.toggle("zoom"); };
 $("export").onclick = () => {
   const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
@@ -263,9 +333,10 @@ def main():
             rel = f"img/{pdf.stem}_p{i}.jpg"
             im.convert("RGB").save(out / rel, "JPEG", quality=72, optimize=True)
             pages.append(rel)
-        wide = str(meta.get("grade_range", "")).startswith("6")
+        wide = len(responses) > 50  # 6°-7° and 7°-8° forms have 68 questions
         surveys.append({"id": pdf.stem, "file": pdf.name, "meta": meta, "responses": responses, "pages": pages,
-                        "scale1_end": 49 if wide else 31})
+                        "scale1_end": 49 if wide else 31,
+                        "usage": data.get("extraction_usage"), "reusage": data.get("reextraction_usage"), "recheck": data.get("recheck_usage")})
         print(f"  {pdf.name}: {len(pages)} pages, {len(responses)} answers")
 
     if not surveys:
