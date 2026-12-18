@@ -15,6 +15,6 @@ scripts/token.pickle
 scripts/download/itservicios/logs/
 
 # 2026-09 survey data (student info, large) and generated planilla
-2026-09/pdfs/
+2026-09/pdfs/**/*.pdf
 2026-09/planilla_revision_encuestas.xlsx
 2026-09/review/
