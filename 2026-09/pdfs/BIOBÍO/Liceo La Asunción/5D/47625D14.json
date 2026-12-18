@@ -1,0 +1,671 @@
+{
+  "metadata": {
+    "type": "TEST-A",
+    "student_name": "BAEZA CUADRA, TRINIDAD DEL CARMEN",
+    "student_run": "25129461-5",
+    "valid_rut": true,
+    "student_age": null,
+    "student_gender": 2,
+    "date": "02-11-2026",
+    "folio": "621114",
+    "handwritten_fields": [],
+    "survey_id": "47625D14",
+    "grade_range": "4° - 5°",
+    "extraction_date": "2026-12-08",
+    "total_questions": 50,
+    "school_name": "Liceo La Asunción",
+    "grade_folder": "5D",
+    "folio_printed": true,
+    "folio_matches_survey_id": false,
+    "mark_rule_overrides": 0,
+    "revisar": [
+      "marca encontrada"
+    ],
+    "revisar_preguntas": [
+      "30"
+    ],
+    "recheck": {
+      "questions": [
+        "30"
+      ],
+      "resolved": [
+        "30"
+      ],
+      "model": "claude-sonnet-5-5"
+    }
+  },
+  "responses": [
+    {
+      "question": "1",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "2",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "3",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "4",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "5",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "6",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "7",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "No es cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "8",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "9",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "10",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "11",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "No es cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "12",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "13",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "14",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "15",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "16",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "17",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "18",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "19",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "20",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "21",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "22",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "23",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "24",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "25",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "26",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "27",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "28",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "29",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "30",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [
+        1
+      ],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": "Marca tenue ignorada en columna 1",
+      "recheck": {
+        "model": "claude-sonnet-5-5",
+        "before": {
+          "answer": null,
+          "marked_columns": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "question": "31",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "32",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Rara vez"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "33",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "A veces"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "34",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Rara vez"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "35",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Rara vez"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "36",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "A veces"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "37",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Nunca"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "38",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Rara vez"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "39",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "A veces"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "40",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Rara vez"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "41",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "A veces"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "42",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Rara vez"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "43",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Rara vez"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "44",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Rara vez"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "45",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "A veces"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "46",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "A veces"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "47",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Rara vez"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "48",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "A veces"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "49",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Rara vez"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "50",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Rara vez"
+      ],
+      "notes": ""
+    }
+  ],
+  "extraction_usage": {
+    "model": "claude-haiku-5-5",
+    "batch": true,
+    "input_tokens": 24050,
+    "output_tokens": 5373,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 5165,
+    "total_tokens": 34588,
+    "cost_usd": 0.002572
+  },
+  "recheck_usage": {
+    "model": "claude-sonnet-5-5",
+    "batch": false,
+    "input_tokens": 24223,
+    "output_tokens": 297,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 5165,
+    "total_tokens": 29685,
+    "cost_usd": 0.051932
+  }
+}

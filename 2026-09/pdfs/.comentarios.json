@@ -1,0 +1,1283 @@
+{
+ "RM/Colegio Santa Claudia/6A/204496A24.pdf": {
+  "id": 103083,
+  "comentario": "Documento original viene con 6 paginas",
+  "comentario_fecha": "2026-12-14T16:03:18-03:00",
+  "sha256": "f00ba112e42fdff72a3c53205b5fb2c36473baa4756445c1262b44d230ee8758",
+  "paginas": 6
+ },
+ "BIOBÍO/Colegio Padre Luis Amigo/8A/48688A37.pdf": {
+  "id": 86721,
+  "comentario": "Archivo original con 8 paginas",
+  "comentario_fecha": "2026-12-11T16:41:59-03:00",
+  "sha256": "0a31c44b505240e36879d289a89beb70fcaf39d3f4bf3a8ff9f261020dcfbb22",
+  "paginas": 8
+ },
+ "BIOBÍO/Instituto Humanidades Monseñor Jose Manuel Santo Ascarza/5B/181815B8.pdf": {
+  "id": 86141,
+  "comentario": "El documento original tiene una hoja extra",
+  "comentario_fecha": "2026-12-11T15:47:50-03:00",
+  "sha256": "df2820eaf214e55efd92e7476f88e8f52719212163d5c864f12c0aa791c6821e",
+  "paginas": 7
+ },
+ "BIOBÍO/Instituto de Humanidades Antonio Moreno Casamitjana/6B/176576B42.pdf": {
+  "id": 83311,
+  "comentario": "El documento original contiene una página extra",
+  "comentario_fecha": "2026-12-11T13:37:06-03:00",
+  "sha256": "774732682725860091193009c29b0ce0beb0f7f7ca2b6567b888b6f845b57627",
+  "paginas": 6
+ },
+ "O´HIGGINS/Esc. Mun. Rene Schneider Chereau/7A/21157A29.pdf": {
+  "id": 83139,
+  "comentario": "Documento original venia con cinco paginas",
+  "comentario_fecha": "2026-12-11T13:27:39-03:00",
+  "sha256": "2679dcba9200e2f42852161a548e7a371bf4e9837673188465aab7ad0b4ac220",
+  "paginas": 5
+ },
+ "O´HIGGINS/Esc. Mun. Rene Schneider Chereau/7A/21157A28.pdf": {
+  "id": 83138,
+  "comentario": "Documento original venia con cinco paginas",
+  "comentario_fecha": "2026-12-11T13:27:23-03:00",
+  "sha256": "e595b32fcd162e93fb847f286a122b545ac9d4ced6aa630bfc9b9141d8abca2d",
+  "paginas": 5
+ },
+ "O´HIGGINS/Esc. Mun. Rene Schneider Chereau/7A/21157A27.pdf": {
+  "id": 83137,
+  "comentario": "Documento original venia con cinco paginas",
+  "comentario_fecha": "2026-12-11T13:26:45-03:00",
+  "sha256": "cb5a64d69beecd2da543c8363a28b679c6365cda765bc7fd1f01aba637ed87c9",
+  "paginas": 5
+ },
+ "O´HIGGINS/Esc. Mun. Rene Schneider Chereau/7A/21157A15.pdf": {
+  "id": 83125,
+  "comentario": "Documento original venia con cinco paginas",
+  "comentario_fecha": "2026-12-11T13:19:43-03:00",
+  "sha256": "988324f1a7c31edbf95c8b96a4df3c603fc8dfaa21916c6f8fbf8aa441081888",
+  "paginas": 5
+ },
+ "O´HIGGINS/Esc. Mun. Rene Schneider Chereau/6A/21156A31.pdf": {
+  "id": 83071,
+  "comentario": "Documento original viene con dos paginas extra",
+  "comentario_fecha": "2026-12-11T13:12:56-03:00",
+  "sha256": "45214ad7ab43cc10edeea096d2954607d7deccab73dc07bb401f7492b3a5e345",
+  "paginas": 8
+ },
+ "BIOBÍO/Instituto San Sebastián Básico/6B/45306B1.pdf": {
+  "id": 82832,
+  "comentario": "El documento original tiene una página extra",
+  "comentario_fecha": "2026-12-11T13:05:02-03:00",
+  "sha256": "a81eac0f24d619324b8387d54bdab9826f07eb96a55b9e12aceff4422fe2d2ab",
+  "paginas": 6
+ },
+ "O´HIGGINS/Instituto Regional de Educación/5B/21665B22.pdf": {
+  "id": 82709,
+  "comentario": "Documento original tiene dos paginas extras",
+  "comentario_fecha": "2026-12-11T12:43:40-03:00",
+  "sha256": "7cdfcb44b9d8bbababf4e5b67fdaa8fe7e16e24d3e0b81da4322537f4eac123e",
+  "paginas": 7
+ },
+ "O´HIGGINS/Instituto Regional de Educación/5B/21665B21.pdf": {
+  "id": 82708,
+  "comentario": "Documento original viene con cinco paginas",
+  "comentario_fecha": "2026-12-11T12:47:38-03:00",
+  "sha256": "3daa49437470cc16a9e8b22f404b2961a268f2b55d6b89537b655ab6548162eb",
+  "paginas": 5
+ },
+ "O´HIGGINS/Instituto Regional de Educación/5B/21665B20.pdf": {
+  "id": 82707,
+  "comentario": "Documento original viene con cinco paginas",
+  "comentario_fecha": "2026-12-11T12:47:16-03:00",
+  "sha256": "6eb1685f0c4c9a452590e041bae73fac9a89ebd548b694b58e99afc9d3cad94c",
+  "paginas": 5
+ },
+ "O´HIGGINS/Instituto Regional de Educación/5B/21665B12.pdf": {
+  "id": 82699,
+  "comentario": "Documento original viene con cinco paginas",
+  "comentario_fecha": "2026-12-11T12:49:47-03:00",
+  "sha256": "419654003ded929a0da4642ac570e3ded719f8c4c778490ca41936208b448225",
+  "paginas": 5
+ },
+ "O´HIGGINS/Instituto Regional de Educación/7A/21667A30.pdf": {
+  "id": 82479,
+  "comentario": "Documento original tiene 5 paginas",
+  "comentario_fecha": "2026-12-11T11:18:48-03:00",
+  "sha256": "ef60fb532423b3a45d317a62d6fae505277d45fcd7925d087f1539a8ca9602bd",
+  "paginas": 5
+ },
+ "O´HIGGINS/Instituto Regional de Educación/7A/21667A29.pdf": {
+  "id": 82478,
+  "comentario": "Documento original tiene 5 paginas",
+  "comentario_fecha": "2026-12-11T11:18:34-03:00",
+  "sha256": "2dc82aca903e619d1199733c0f58ea73665bd4d65cc247e7454d34d76ad9c652",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio Whipple School Oriente/7A/400387A5.pdf": {
+  "id": 79741,
+  "comentario": "Archivo fisico con 7 paginas.",
+  "comentario_fecha": "2026-12-10T17:11:20-03:00",
+  "sha256": "c7ebabfd90e6662a2f362da4209dd3a3713e234351a1a86239fba7e9c27e607f",
+  "paginas": 7
+ },
+ "O´HIGGINS/Colegio Whipple School Oriente/7A/400387A2.pdf": {
+  "id": 79720,
+  "comentario": "Archivo fisico con 7 paginas.",
+  "comentario_fecha": "2026-12-10T17:11:07-03:00",
+  "sha256": "9b22bb538ae41da2a5689b64e10a08e48116d308fd398406ad04ed60e26122e6",
+  "paginas": 7
+ },
+ "BIOBÍO/Escuela Manuel Amat y Juniet/7A/48987A1.pdf": {
+  "id": 79688,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-10T17:01:48-03:00",
+  "sha256": "2121b198fbdc234c56c5e30c2362985fdb97dc263df5311bb342c0aadd239f43",
+  "paginas": 5
+ },
+ "BIOBÍO/Escuela Particular Pedro de Oña/5A/46295A14.pdf": {
+  "id": 79068,
+  "comentario": "Documento original tiene una pagina extra",
+  "comentario_fecha": "2026-12-10T15:30:36-03:00",
+  "sha256": "045b1527a04bb0da783e02e2b8bf15b5e1e41169f35a8e681b3e547dd1af2588",
+  "paginas": 6
+ },
+ "BIOBÍO/Escuela Particular Pedro de Oña/5A/46295A13.pdf": {
+  "id": 79067,
+  "comentario": "Documento original tiene una pagina extra",
+  "comentario_fecha": "2026-12-10T15:30:22-03:00",
+  "sha256": "9ee35456b6f3787f6e42bd491f11955f9c75d43de1b3097e0fef79a943014eb7",
+  "paginas": 6
+ },
+ "RM/Liceo Esmeralda/7B/104057B31.pdf": {
+  "id": 79046,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "a006854ce3f082c859df15489f7f21a64b4c9d8d63174def9e2cd01f005b5f21",
+  "paginas": 5
+ },
+ "BIOBÍO/Escuela Particular Gaspar Cabrales/7B/117127B12.pdf": {
+  "id": 78557,
+  "comentario": "El Documento original tiene 2 páginas más",
+  "comentario_fecha": "2026-12-10T11:26:18-03:00",
+  "sha256": "9a9d09d8e9101eba970615fd18a5c522ba976fb166669dd736ddbbedfa5c4618",
+  "paginas": 8
+ },
+ "BIOBÍO/Escuela Particular Gaspar Cabrales/6C/117126C12.pdf": {
+  "id": 78465,
+  "comentario": "El Documento original tiene una hoja más",
+  "comentario_fecha": "2026-12-10T11:22:53-03:00",
+  "sha256": "a64454e685df4ef8654b1a766420efe53939e323be85c430bfe3128e82872afc",
+  "paginas": 8
+ },
+ "BIOBÍO/Escuela Isla de Pascua/6A/48076A27.pdf": {
+  "id": 60877,
+  "comentario": "Documento físico venia con 5 paginas",
+  "comentario_fecha": "2026-12-10T09:12:06-03:00",
+  "sha256": "8664c63896325bb9430c5d56340fa52487e2036363e220f9f2de2cf8dc66a80e",
+  "paginas": 5
+ },
+ "BIOBÍO/Colegio Básico Villa Acero/7B/47377B21.pdf": {
+  "id": 60790,
+  "comentario": "El documento original tiene una página extra",
+  "comentario_fecha": "2026-12-09T17:44:49-03:00",
+  "sha256": "dfd36d09ee1fc7508a22f1554f60cc00b0af93cfc2d133d0648524a85b4ce038",
+  "paginas": 7
+ },
+ "BIOBÍO/Colegio Básico Villa Acero/6B/47376B27.pdf": {
+  "id": 60575,
+  "comentario": "El documento físico tare 1 hoja menos",
+  "comentario_fecha": "2026-12-09T17:13:10-03:00",
+  "sha256": "3df9458528ad7c65d0b77dfe8c0ecfefe8ae2ea42a000c28fb8da2a0d8065abd",
+  "paginas": 4
+ },
+ "BIOBÍO/Colegio Pacific Schoool/4A/177794A39.pdf": {
+  "id": 59934,
+  "comentario": "El documento original tiene 4 hojas",
+  "comentario_fecha": "2026-12-09T15:52:22-03:00",
+  "sha256": "773a63ca3fc17afb3ea898de10bad9b1b2fb7e7b7ee03456c1b761d7e86e2d07",
+  "paginas": 6
+ },
+ "BIOBÍO/Colegio Galvarino de Lomas coloradas/7A/46177A33.pdf": {
+  "id": 59665,
+  "comentario": "la encuesta físicamente tiene una pagina extra (preguntas 60 al 68)",
+  "comentario_fecha": "2026-12-09T13:39:31-03:00",
+  "sha256": "7ef6f017c595e84dbbff639f01728f08a2b5f423d4cc9e67cf3efeaebff43326",
+  "paginas": 7
+ },
+ "BIOBÍO/Escuela Ambrosio O´Higgins/7A/49907A1.pdf": {
+  "id": 59632,
+  "comentario": "Archivo original viene con 5 paginas",
+  "comentario_fecha": "2026-12-09T13:22:05-03:00",
+  "sha256": "b3132215c31faf907c7b050b05f2033efe3fa14d3421c8c37f82579f2c7fbc43",
+  "paginas": 5
+ },
+ "BIOBÍO/Colegio Teresa De los Andes/4A/179024A1.pdf": {
+  "id": 59631,
+  "comentario": "La encuesta físicamente trae una página más",
+  "comentario_fecha": "2026-12-09T12:54:58-03:00",
+  "sha256": "b1f6bc465490e86733dc0773bfd7df5de20ec5b6eec14d985a1c42a6740443e0",
+  "paginas": 6
+ },
+ "BIOBÍO/Escuela Adelaida Miguieles Soto/7A/49947A17.pdf": {
+  "id": 59630,
+  "comentario": "encuesta físicamente viene con una hoja extra 2 portadas",
+  "comentario_fecha": "2026-12-09T12:48:50-03:00",
+  "sha256": "6b59405aa4fdee9d24f62f00893d205bf6d2ba2494f699ead0eb202a917cdd31",
+  "paginas": 6
+ },
+ "BIOBÍO/Colegio Martin Luther/8A/46508A33.pdf": {
+  "id": 59629,
+  "comentario": "Archivo físico viene con 5 paginas(una página menos)",
+  "comentario_fecha": "2026-12-10T11:52:47-03:00",
+  "sha256": "f35b6743960dd815e0f43ba2747dfc9e898f432a4ed6e0d077acd3ead30a7d6b",
+  "paginas": 5
+ },
+ "BIOBÍO/Colegio Martin Luther/5A/46505A32.pdf": {
+  "id": 59532,
+  "comentario": "Archivo físico es de 6°A pero alumno no se encuentra en lista",
+  "comentario_fecha": "2026-12-09T12:39:59-03:00",
+  "sha256": "8f94e25d1874f052c0e050f45f4dc38654469bcd5e714c2f0d968fbd69b03ac7",
+  "paginas": 5
+ },
+ "BIOBÍO/Colegio Martin Luther/5A/46505A31.pdf": {
+  "id": 59531,
+  "comentario": "Archivo físico es de 6°A pero alumno no se encuentra en lista",
+  "comentario_fecha": "2026-12-09T12:39:52-03:00",
+  "sha256": "6a3dd17dcebf64f20dd3f99cc349ddb101d2988680efea52c62ed1fa6d70ed7c",
+  "paginas": 5
+ },
+ "BIOBÍO/Colegio Martin Luther/5A/46505A30.pdf": {
+  "id": 59530,
+  "comentario": "Archivo físico es de 6°A pero alumno no se encuentra en lista",
+  "comentario_fecha": "2026-12-09T12:39:44-03:00",
+  "sha256": "990c300ae1fdbafa1c52db483cba209573bb9c30ef80f78ee7723e700979b8ca",
+  "paginas": 5
+ },
+ "O´HIGGINS/Escuela Olegario Lazo Baeza/6A/24566A21.pdf": {
+  "id": 59498,
+  "comentario": "El archivo Físico tiene 5 páginas",
+  "comentario_fecha": "2026-12-09T12:31:59-03:00",
+  "sha256": "2b81fabf9f2d3e99112801e6a45987fbc28504dead0520b2df903228c84f9d3e",
+  "paginas": 5
+ },
+ "O´HIGGINS/Escuela Olegario Lazo Baeza/6A/24566A20.pdf": {
+  "id": 59497,
+  "comentario": "El archivo físico tiene 5 páginas",
+  "comentario_fecha": "2026-12-09T12:32:49-03:00",
+  "sha256": "81cfe526a08f5f8826bf14b2960a72b7ce4f8775c6eb413210c967aae8f1c136",
+  "paginas": 5
+ },
+ "O´HIGGINS/Escuela Olegario Lazo Baeza/6A/24566A19.pdf": {
+  "id": 59496,
+  "comentario": "El archivo físico tiene 5 páginas",
+  "comentario_fecha": "2026-12-09T12:33:18-03:00",
+  "sha256": "23a2e7a3fe8121766dece43fcc9999988f10b4b39dd1e66a03c8281c8b9c16e4",
+  "paginas": 5
+ },
+ "O´HIGGINS/Escuela Olegario Lazo Baeza/6A/24566A16.pdf": {
+  "id": 59493,
+  "comentario": "El archivo físico tiene 5 páginas",
+  "comentario_fecha": "2026-12-09T12:33:43-03:00",
+  "sha256": "57b1dc6d44861e143b3c41cec4850369e3e335b565fa18ea3537d65b5bc33b06",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio San Martin/7A/22207A13.pdf": {
+  "id": 59098,
+  "comentario": "Archivo original venia con una hoja repetida",
+  "comentario_fecha": "2026-12-10T12:46:17-03:00",
+  "sha256": "114a7aa85b0e4bffb091010f1937f2435252c472e0fecf7406ff8e2c79e91bde",
+  "paginas": 8
+ },
+ "O´HIGGINS/Colegio San Martin/5A/22205A30.pdf": {
+  "id": 58890,
+  "comentario": "Documento original venia con 5 hojas",
+  "comentario_fecha": "2026-12-09T10:09:42-03:00",
+  "sha256": "7c3a4e15261eb9e71ddfdcc340822eff51fe7fb67d5010072f8828b3b203efec",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio San Martin/5A/22205A29.pdf": {
+  "id": 58889,
+  "comentario": "Documento original venia con 5 hojas",
+  "comentario_fecha": "2026-12-09T10:08:48-03:00",
+  "sha256": "59267cc8b83c0b23d8b2ee4ac2ffb336690b6079084ad34603e0c3c06f949c32",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio San Martin/5A/22205A28.pdf": {
+  "id": 58888,
+  "comentario": "Documento original venia con 5 hojas",
+  "comentario_fecha": "2026-12-09T10:08:29-03:00",
+  "sha256": "91310ca1fcc8b866ced8eca88758cc245eb23ddcb4b6367e74206d6b9e7b98fd",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio San Martin/5A/22205A27.pdf": {
+  "id": 58887,
+  "comentario": "Documento original venia con 5 hojas",
+  "comentario_fecha": "2026-12-09T10:08:13-03:00",
+  "sha256": "9dbf4e2134fb198d5a8f9a44269a3e04c097bb1a2999ae3b43a3548ffabcb075",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio San Martin/5A/22205A26.pdf": {
+  "id": 58886,
+  "comentario": "Documento original venia con 5 hojas",
+  "comentario_fecha": "2026-12-09T10:07:55-03:00",
+  "sha256": "5730ccee62024c6c206b392ff66eda38396d05517faff83a179536fb5443314b",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio San Martin/5A/22205A25.pdf": {
+  "id": 58885,
+  "comentario": "Documento original venia con 5 hojas",
+  "comentario_fecha": "2026-12-09T10:07:38-03:00",
+  "sha256": "f7e0f21d01da4571b177e083ec791262c93962c03cd32fe8a76d8389723a110d",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio San Martin/5A/22205A24.pdf": {
+  "id": 58884,
+  "comentario": "Documento original venia con 5 hojas",
+  "comentario_fecha": "2026-12-09T10:07:21-03:00",
+  "sha256": "f6a99009c12d91d6e20e4bf05579397a2d08a624ba183e117162956b15ca65b8",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio San Martin/5A/22205A23.pdf": {
+  "id": 58883,
+  "comentario": "Documento original venia con 5 hojas",
+  "comentario_fecha": "2026-12-09T10:06:58-03:00",
+  "sha256": "91f4d08d688654d72df4173d31fa3cab4556300c86cf7c76680bac2526f77d19",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio San Martin/5A/22205A22.pdf": {
+  "id": 58882,
+  "comentario": "Documento original venia con 5 hojas",
+  "comentario_fecha": "2026-12-09T10:06:40-03:00",
+  "sha256": "ec7bb13b76386104d2eef8a4a1aa55bb14c724f94531d938e109c83c1d459dff",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio San Martin/5A/22205A21.pdf": {
+  "id": 58881,
+  "comentario": "Documento original venia con 5 hojas",
+  "comentario_fecha": "2026-12-09T10:06:21-03:00",
+  "sha256": "fa7f538f80019402c9657669ebe1656df769007666fe8293b8adbe59c4dc6123",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio San Martin/5A/22205A20.pdf": {
+  "id": 58880,
+  "comentario": "Documento original venia con 5 hojas",
+  "comentario_fecha": "2026-12-09T10:06:05-03:00",
+  "sha256": "a5071c9de0633a3d9a553375bc7a96c9b4e9ca8b7c0a3a3b3fd666ed3fe8942d",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio San Martin/5A/22205A19.pdf": {
+  "id": 58879,
+  "comentario": "Documento original venia con 5 hojas",
+  "comentario_fecha": "2026-12-09T10:05:34-03:00",
+  "sha256": "7083acb96500db0cc759e7a4e67e177aed4e4dc34597898216dfd57804f812ff",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio San Martin/5A/22205A18.pdf": {
+  "id": 58878,
+  "comentario": "Documento original venia con 5 hojas",
+  "comentario_fecha": "2026-12-09T10:04:55-03:00",
+  "sha256": "e57db63de565be2c60c32e942f2ef8f5ab6c58e93eee38510dd5e7c189bffb58",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio San Martin/5A/22205A17.pdf": {
+  "id": 58877,
+  "comentario": "Documento original venia con 5 hojas",
+  "comentario_fecha": "2026-12-09T10:04:02-03:00",
+  "sha256": "dd5434b70f21ecb17792fa168e7ed1f1cc226d672074dc61488d78d92a50e594",
+  "paginas": 5
+ },
+ "RM/Colegio San manuel/6A/246756A1.pdf": {
+  "id": 58817,
+  "comentario": "El archivo original tiene 6 paginas",
+  "comentario_fecha": "2026-12-08T18:27:11-03:00",
+  "sha256": "a393ef79534b16cb7fc8d3613158401490908100f3c725fb5387a1cb95e4dc16",
+  "paginas": 6
+ },
+ "RM/Colegio San manuel/6A/246756A3.pdf": {
+  "id": 58816,
+  "comentario": "El archivo original trae 6 paginas",
+  "comentario_fecha": "2026-12-08T18:24:16-03:00",
+  "sha256": "ea36514757f3a4431ba49c7e847bfcc9ea9a9b5bafe6e70f3fff217011a60582",
+  "paginas": 6
+ },
+ "RM/Escuela Básica Santa Teresa del Carmelo/6B/104016B1.pdf": {
+  "id": 58815,
+  "comentario": "El archivo original tiene 6 paginas",
+  "comentario_fecha": "2026-12-08T18:21:16-03:00",
+  "sha256": "302b759aa55b6272f847b42a673feabfe085ee9831584fcef03ddb365b9d9ebe",
+  "paginas": 6
+ },
+ "RM/Escuela Básica Santa Teresa del Carmelo/6A/104016A1.pdf": {
+  "id": 58814,
+  "comentario": "El archivo original tiene 6 paginas",
+  "comentario_fecha": "2026-12-08T18:18:23-03:00",
+  "sha256": "fa4ae3e536fb12befa3d31d955a3efc1708f39aa0cfaf1813f511ef125b129bc",
+  "paginas": 6
+ },
+ "RM/Andalien de Colina/6B/104046B1.pdf": {
+  "id": 58813,
+  "comentario": "El archivo original tiene 6 paginas",
+  "comentario_fecha": "2026-12-08T18:14:46-03:00",
+  "sha256": "6b4d6745782a302d6eea33186994b86602a969f04956b93f29b31fa8b1e1f464",
+  "paginas": 6
+ },
+ "RM/Andalien de Colina/6A/104046A12.pdf": {
+  "id": 58744,
+  "comentario": "El archivo original tiene 6 paginas",
+  "comentario_fecha": "2026-12-08T18:11:04-03:00",
+  "sha256": "55d273851af4e1ef0052b03cdda39830f0902dc18cd678246b00948f82ad9147",
+  "paginas": 6
+ },
+ "BIOBÍO/Escuela Rosita Renard/7A/49847A17.pdf": {
+  "id": 58726,
+  "comentario": "Encuesta con una hoja extra",
+  "comentario_fecha": "2026-12-08T18:10:05-03:00",
+  "sha256": "7b3d9adfe79f715563349581efd6c894b51fb0420b8e2ff5e22fe7165af79e24",
+  "paginas": 7
+ },
+ "RM/Andalien de Colina/7A/104047A33.pdf": {
+  "id": 58344,
+  "comentario": "El archivo original tiene 7 paginas",
+  "comentario_fecha": "2026-12-08T17:31:09-03:00",
+  "sha256": "5a13523fda4be01f3c681a2a418d8b285dd2e653129cfe87b939b800051206d7",
+  "paginas": 7
+ },
+ "RM/Andalien de Colina/7A/104047A32.pdf": {
+  "id": 58307,
+  "comentario": "El archivo original tiene 7 paginas",
+  "comentario_fecha": "2026-12-08T17:28:50-03:00",
+  "sha256": "5d60d1d6c1c53e1e65f264c0a6c4ef3fdc882eb8cfd41f2bde8495a268065bde",
+  "paginas": 7
+ },
+ "RM/Andalien de Colina/7A/104047A1.pdf": {
+  "id": 58285,
+  "comentario": "El archivo original tiene 7 paginas",
+  "comentario_fecha": "2026-12-08T17:26:00-03:00",
+  "sha256": "885f972752b0b0f07a2043015ae924d3000ab15250bec4a9311a559b7591e7d9",
+  "paginas": 7
+ },
+ "RM/Escuela Premio Nobel Pablo Neruda/5B/104035B8.pdf": {
+  "id": 58192,
+  "comentario": "Archivo original con 4 paginas",
+  "comentario_fecha": "2026-12-08T17:20:57-03:00",
+  "sha256": "76df118ca3d05e509ad5ab173a295a70be7909e66990be8332ba1f1c9cd8b086",
+  "paginas": 4
+ },
+ "RM/Escuela Premio Nobel Pablo Neruda/5B/104035B6.pdf": {
+  "id": 58191,
+  "comentario": "Archivo original con 4 paginas",
+  "comentario_fecha": "2026-12-08T17:20:35-03:00",
+  "sha256": "b215c74dfb07ba976a58852b50a6f0b2746944e0fc2766a356c321166717c214",
+  "paginas": 4
+ },
+ "BIOBÍO/Escuela Arturo Prat Chacón/6B/51286B21.pdf": {
+  "id": 58176,
+  "comentario": "Documento original contiene 8 planas.",
+  "comentario_fecha": "2026-12-08T17:17:10-03:00",
+  "sha256": "2199afd393caa901b401a84ec4b93a60b7ea3c9f0adf1540ed76073d88793869",
+  "paginas": 8
+ },
+ "BIOBÍO/Escuela Arturo Prat Chacón/6B/51286B20.pdf": {
+  "id": 58175,
+  "comentario": "Documento original contiene 8 planas.",
+  "comentario_fecha": "2026-12-08T17:16:54-03:00",
+  "sha256": "50b406b946a83775866ccc3b82af84f26ebc5a30f4b125ba43d5442e384b5627",
+  "paginas": 8
+ },
+ "BIOBÍO/Escuela Arturo Prat Chacón/6A/51286A16.pdf": {
+  "id": 58150,
+  "comentario": "Archivo original contiene 8 planas",
+  "comentario_fecha": "2026-12-08T17:05:44-03:00",
+  "sha256": "586a6e3b10e7e0eccc61299fba89bfe5588c9d4946138d876efdbb00585b050d",
+  "paginas": 8
+ },
+ "BIOBÍO/Liceo Bicentenario de excelencia/6A/41416A1.pdf": {
+  "id": 57991,
+  "comentario": "se revisaron las encuestas en papel y sólo hay una portada",
+  "comentario_fecha": "2026-12-08T16:54:13-03:00",
+  "sha256": "f9a26e556047c4dba2e446345acd4fbdf36d908a690be6936296fedd63862aed",
+  "paginas": 1
+ },
+ "RM/Colegio Alto del Maipo/8A/312538A1.pdf": {
+  "id": 57942,
+  "comentario": "El archivo original tiene 7 paginas",
+  "comentario_fecha": "2026-12-08T16:43:44-03:00",
+  "sha256": "337b5d65dae0d0509913bfd35c4ea7af97b73320a9ea4b4ec94df715108ffcd7",
+  "paginas": 7
+ },
+ "RM/Escuela Básica Algarrobal/5A/104075A1.pdf": {
+  "id": 57873,
+  "comentario": "El archivo fisico tiene 6 paginas.",
+  "comentario_fecha": "2026-12-08T16:39:02-03:00",
+  "sha256": "bb6b78bd869e842cf963beaa9bb4437a714599065d7b53d13fb325892bc202be",
+  "paginas": 6
+ },
+ "BIOBÍO/Escuela Arturo Prat Chacón/4A/51284A5.pdf": {
+  "id": 57854,
+  "comentario": "Documento original contiene 3 hojas",
+  "comentario_fecha": "2026-12-08T16:33:53-03:00",
+  "sha256": "c731c83941a2cb5abc67961d0993495319f32d9c7cbc8fa4a45d4b6f66b6a277",
+  "paginas": 3
+ },
+ "RM/Escuela Básica Particular Paicavi de Lampa/6A/262356A1.pdf": {
+  "id": 57849,
+  "comentario": "El archivo original trae 6 paginas",
+  "comentario_fecha": "2026-12-08T16:31:52-03:00",
+  "sha256": "7d9499d6264d16dea91ab13ff7c92dabea40f48ce9eb1134ac89ca04a2d31dc9",
+  "paginas": 6
+ },
+ "RM/Escuela Básica F-732 Chorombo Alto/8A/108368A1.pdf": {
+  "id": 57815,
+  "comentario": "El archivo original fisico trae 10 paginas",
+  "comentario_fecha": "2026-12-08T16:25:48-03:00",
+  "sha256": "250b3b990bc245ca4385a4a4882e10f0d98fc8333d5f58391a16655acfae10df",
+  "paginas": 8
+ },
+ "RM/Escuela Básica F-N°372 Santa Sara/5A/104275A31.pdf": {
+  "id": 57811,
+  "comentario": "Alumno ausente. Existe sólo 1 hoja",
+  "comentario_fecha": "2026-12-08T16:21:34-03:00",
+  "sha256": "39880f3db39231a6c5e9d9366e877bcb31d89cf6d1e0d5b2fdfa1662e70c1234",
+  "paginas": 1
+ },
+ "RM/Colegio Santa Claudia/6A/204496A1.pdf": {
+  "id": 57780,
+  "comentario": "el archivo original trae 1 pagina mas",
+  "comentario_fecha": "2026-12-08T16:19:26-03:00",
+  "sha256": "5ed9c7b53a9f4a617e01288410e3c8d66d54ceb7d88200c683435d069b725aca",
+  "paginas": 6
+ },
+ "O´HIGGINS/Escuela Municipal de San Roberto/6A/23636A20.pdf": {
+  "id": 57744,
+  "comentario": "total de páginas son 5",
+  "comentario_fecha": "2026-12-08T15:59:30-03:00",
+  "sha256": "fb673117d6e87b8e59d0f999c9ce9c66fbaaa7b3323aed79abfec6250f66ed31",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio Whipple School Oriente/7A/400387A22.pdf": {
+  "id": 57736,
+  "comentario": "Archivo digitalizado venia con 5 hojas físicas",
+  "comentario_fecha": "2026-12-08T16:05:10-03:00",
+  "sha256": "5e126c2da977feea86851441eeebff9499f13384c6f289faf5f1659ec4fc59f5",
+  "paginas": 5
+ },
+ "RM/Liceo Esmeralda/6B/104056B27.pdf": {
+  "id": 57715,
+  "comentario": "Tiene una encuesta distinta de otro curso (repitente)",
+  "comentario_fecha": "2026-12-08T15:59:40-03:00",
+  "sha256": "d807d5077cd990ea3202f75dce938db0cb5d83e60c9dff726f86b5293d85ecfc",
+  "paginas": 6
+ },
+ "O´HIGGINS/Escuela Municipal de San Roberto/6A/23636A21.pdf": {
+  "id": 57714,
+  "comentario": "total de páginas son 5",
+  "comentario_fecha": "2026-12-08T15:59:39-03:00",
+  "sha256": "7909af0947aee47dee7f65fc951511ddfb2172d40b9e043ef9edd80f5dbeb2ce",
+  "paginas": 5
+ },
+ "O´HIGGINS/Inmaculada Concepcion/8A/24558A29.pdf": {
+  "id": 57702,
+  "comentario": "documento esta digitalizado esta igual a como esta en fisico",
+  "comentario_fecha": "2026-12-08T16:02:48-03:00",
+  "sha256": "281dd4c9bd503c1162dae64f3c4f8e576dd52b1befd4016847f3039c3ce4a36c",
+  "paginas": 7
+ },
+ "O´HIGGINS/Inmaculada Concepcion/8A/24558A24.pdf": {
+  "id": 57697,
+  "comentario": "documento en fisico esta con 6 planas",
+  "comentario_fecha": "2026-12-08T16:01:06-03:00",
+  "sha256": "8de958b91d2e5f59f41bb7f54f4f93b7e2ceb4d8c7ce73dfe7971ae9eec10900",
+  "paginas": 5
+ },
+ "BIOBÍO/Escuela Villa Independencia/6A/47256A20.pdf": {
+  "id": 57636,
+  "comentario": "Página extra rellenada por alumna",
+  "comentario_fecha": "2026-12-08T15:46:03-03:00",
+  "sha256": "bbef5758c1df63de51236686ab722c5f024bae1a7719e87057d77fbc6d6027ab",
+  "paginas": 7
+ },
+ "O´HIGGINS/Colegio Whipple School Oriente/6B/400386B23.pdf": {
+  "id": 57616,
+  "comentario": "Archivo le falta una plana",
+  "comentario_fecha": "2026-12-08T15:48:33-03:00",
+  "sha256": "65ecc51bbb87b6cf82d245e286d47a1ba0054113c64a32e89493fc4309e03b77",
+  "paginas": 4
+ },
+ "O´HIGGINS/Colegio Whipple School Oriente/6B/400386B25.pdf": {
+  "id": 57609,
+  "comentario": "Archivo físico venia con 6 hojas",
+  "comentario_fecha": "2026-12-08T15:45:38-03:00",
+  "sha256": "7f1fba46d845258fccb34d592449a98ae2e2ef7769dd76da890b85f707808c4c",
+  "paginas": 6
+ },
+ "O´HIGGINS/Colegio Whipple School Oriente/6B/400386B24.pdf": {
+  "id": 57608,
+  "comentario": "Archivo físico venia con 6 hojas",
+  "comentario_fecha": "2026-12-08T15:44:49-03:00",
+  "sha256": "94775c022fadbd44e7f505480636f435faa6b3be144a60c5f44fd53fd99497f2",
+  "paginas": 6
+ },
+ "O´HIGGINS/Inmaculada Concepcion/6B/24556B38.pdf": {
+  "id": 57553,
+  "comentario": "documento en físico si tiene 4 planas",
+  "comentario_fecha": "2026-12-08T15:51:23-03:00",
+  "sha256": "1ba5b96d221cbac4a7a6bcbbde9efc202b464715a08448010fde824356e33f25",
+  "paginas": 4
+ },
+ "O´HIGGINS/Inmaculada Concepcion/6B/24556B36.pdf": {
+  "id": 57549,
+  "comentario": "documento en físico si tiene 4 planas",
+  "comentario_fecha": "2026-12-08T15:51:09-03:00",
+  "sha256": "eb35724c46197dd32ee46f4babbe26eb364c899640fc1890efd277026596bfd8",
+  "paginas": 4
+ },
+ "O´HIGGINS/Inmaculada Concepcion/6B/24556B34.pdf": {
+  "id": 57545,
+  "comentario": "documento en físico si tiene 4 planas",
+  "comentario_fecha": "2026-12-08T15:51:04-03:00",
+  "sha256": "a2a29685b3a266eaaff4504358bc77dffa5d04d130776022ae7c07c6b7d3dbc4",
+  "paginas": 4
+ },
+ "O´HIGGINS/Inmaculada Concepcion/6B/24556B28.pdf": {
+  "id": 57536,
+  "comentario": "documento en físico si tiene 4 planas",
+  "comentario_fecha": "2026-12-08T15:50:16-03:00",
+  "sha256": "51a2628d598331102f6adcaf84d374874e3289e4a47b52a95b49e458b674818e",
+  "paginas": 4
+ },
+ "O´HIGGINS/Colegio Whipple School Oriente/6A/400386A5.pdf": {
+  "id": 57454,
+  "comentario": "Archivo venia con hoja suelta",
+  "comentario_fecha": "2026-12-08T15:31:59-03:00",
+  "sha256": "b21eba651fbb3a5589bca7ccc0a0d90a17583423f29e8b1670595e1255e4742a",
+  "paginas": 1
+ },
+ "O´HIGGINS/Colegio Whipple School Oriente/6A/400386A22.pdf": {
+  "id": 57446,
+  "comentario": "Archivo fisico venia con 6 hojas",
+  "comentario_fecha": "2026-12-08T15:38:25-03:00",
+  "sha256": "98683f046c90395a5ddef94604e8a336a09f6d3c913ff7b61aa4c82403561e29",
+  "paginas": 6
+ },
+ "O´HIGGINS/Inmaculada Concepcion/5B/24555B11.pdf": {
+  "id": 57376,
+  "comentario": "documento físico le falta una hoja",
+  "comentario_fecha": "2026-12-08T15:40:52-03:00",
+  "sha256": "c794305e8dfd8353ca82ebb1df0e8196ea1eb559666bc234789bb4afacc001cf",
+  "paginas": 4
+ },
+ "O´HIGGINS/Inmaculada Concepcion/5B/24555B10.pdf": {
+  "id": 57375,
+  "comentario": "documento físico le falta una hoja",
+  "comentario_fecha": "2026-12-08T15:40:38-03:00",
+  "sha256": "92c6c2f6663a1624d2ab9d5d73e8cf702df40935fba4b1b1dad4de10b35fe11c",
+  "paginas": 4
+ },
+ "O´HIGGINS/Inmaculada Concepcion/5A/24555A29.pdf": {
+  "id": 57350,
+  "comentario": "En el archivo físico falta una hoja",
+  "comentario_fecha": "2026-12-08T15:38:46-03:00",
+  "sha256": "684bedbe02b68bc317f2d0845900de6c1176747e0d0e96e1cdd86270fda73d76",
+  "paginas": 4
+ },
+ "BIOBÍO/Centro Educación Evangélico De Hualpén/8B/47828B7.pdf": {
+  "id": 56685,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "30a673aca31cae371109d0a1441d53849ba22063a60ac057005f2fd1f7f0c260",
+  "paginas": 5
+ },
+ "BIOBÍO/Centro Educación Evangélico De Hualpén/8B/47828B1.pdf": {
+  "id": 56679,
+  "comentario": "la encuesta físicamente trae una hoja extra de presentación",
+  "comentario_fecha": "2026-12-09T13:13:50-03:00",
+  "sha256": "a7e910c144ad11645f10b866e6ffd414de03a64f8bcdf6a7a4929583d6efeacc",
+  "paginas": 8
+ },
+ "BIOBÍO/Centro Educación Evangélico De Hualpén/7B/47827B37.pdf": {
+  "id": 56462,
+  "comentario": "la encuesta físicamente tiene una hoja extra de presentación",
+  "comentario_fecha": "2026-12-09T13:17:26-03:00",
+  "sha256": "5462196add8eed138657312fff63bdaea5b2c72a0b6db54d5aaebfd1e2a20121",
+  "paginas": 8
+ },
+ "BIOBÍO/Centro Educación Evangélico De Hualpén/7B/47827B36.pdf": {
+  "id": 56461,
+  "comentario": "la encuesta físicamente tiene una hoja extra de presentación.",
+  "comentario_fecha": "2026-12-09T13:16:27-03:00",
+  "sha256": "3c6432ccc236449041b5456aa359b943c6cab0909a3284cd614c9094a8d477e1",
+  "paginas": 8
+ },
+ "BIOBÍO/Centro Educación Evangélico De Hualpén/7B/47827B1.pdf": {
+  "id": 56426,
+  "comentario": "la encuesta físicamente trae una hoja extra de presentación",
+  "comentario_fecha": "2026-12-09T13:15:30-03:00",
+  "sha256": "44d0bc71003344d233b706f1f56902d2e59f3e55a2acae10170ecac5a0d33eef",
+  "paginas": 8
+ },
+ "RM/Escuela Básica Marcos Gooycolea Cortés/7A/104007A1.pdf": {
+  "id": 52598,
+  "comentario": "falta hoja de preguntas de la 1 a la 31",
+  "comentario_fecha": "2026-12-08T15:46:54-03:00",
+  "sha256": "05709b3ac359f57708deab0d2e53175fbf7b365166db3d76c2e500572c260f3e",
+  "paginas": 4
+ },
+ "RM/Escuela Básica Marcos Gooycolea Cortés/8A/104008A12.pdf": {
+  "id": 52575,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "2b838b05dbf9b5e2bd3879eb37be011859e7a4d7c38ad23b386b978cdafcace9",
+  "paginas": 5
+ },
+ "RM/Escuela Básica Marcos Gooycolea Cortés/8B/104008B13.pdf": {
+  "id": 52543,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "ee171c588f7ad43e6d847e94faa5273f80fea12edb004c6b1c6f5f7bf4e1c6f0",
+  "paginas": 5
+ },
+ "RM/Escuela Básica Marcos Gooycolea Cortés/7B/104007B10.pdf": {
+  "id": 52508,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "92f2ba033ea2fdf9d9e892f9fbe09248565576738203b31dd83de74080cbd600",
+  "paginas": 5
+ },
+ "RM/Escuela Básica F-N°372 Santa Sara/8A/104278A1.pdf": {
+  "id": 52332,
+  "comentario": "se repite hoja de presentación",
+  "comentario_fecha": "2026-12-08T15:47:50-03:00",
+  "sha256": "db1ba5e6a9cee09fb248356beffca34ab4a93da31892631dc4d75b573408463c",
+  "paginas": 8
+ },
+ "RM/Escuela Básica Particular Paicavi de Lampa/8A/262358A28.pdf": {
+  "id": 52143,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "5270af45fa897346685116d4ecccc17759b3c1120f15543c2b7b5eb901c17773",
+  "paginas": 5
+ },
+ "RM/Escuela Básica F-732 Chorombo Alto/7A/108367A20.pdf": {
+  "id": 49871,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "10aeeb549eda6f7d9e9932df8adc3d58611ce9970ebcfe543940d0902dad5723",
+  "paginas": 5
+ },
+ "RM/Escuela Básica Algarrobal/7A/104077A29.pdf": {
+  "id": 48777,
+  "comentario": "trae menos hojas hasta la pregunta 50",
+  "comentario_fecha": "2026-12-08T16:20:50-03:00",
+  "sha256": "8bf17372b152b4a60e64e75c5196ac97800db6fa18063cc5835f4598d3847578",
+  "paginas": 5
+ },
+ "RM/Escuela Básica Algarrobal/5B/104075B1.pdf": {
+  "id": 48647,
+  "comentario": "trae una hoja repetida (pregunta 32 a 50)",
+  "comentario_fecha": "2026-12-08T16:24:44-03:00",
+  "sha256": "b656bdcbec5e7012c66bb0df4a21245709c6f672538dd3260b449bc58c37fcd4",
+  "paginas": 7
+ },
+ "RM/Colegio Alto del Maipo/5A/312535A1.pdf": {
+  "id": 48464,
+  "comentario": "El archivo fisico tiene 4 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "dbc0da9f1f8819afe4409092a1cb3eedcb667cafc6ed2080ec0a5fc32b6503d1",
+  "paginas": 4
+ },
+ "BIOBÍO/Colegio Santa Luisa De Concepción/7A/46667A1.pdf": {
+  "id": 32254,
+  "comentario": "la encuesta físicamente trae 1 hoja de presentación extra.",
+  "comentario_fecha": "2026-12-09T13:02:17-03:00",
+  "sha256": "b212e5437722605417041d92d7b88587705ba30a8066f0442faec338609929ed",
+  "paginas": 8
+ },
+ "BIOBÍO/Colegio República de Grecia/7A/45917A1.pdf": {
+  "id": 31761,
+  "comentario": "Archivo original tiene 8 paginas (2 paginas repetidas)",
+  "comentario_fecha": "2026-12-09T13:00:28-03:00",
+  "sha256": "2001e085c1de80371416bff5c7baf77a86d393d6f86f27ee11795667230b62ed",
+  "paginas": 8
+ },
+ "RM/Andalien de Colina/8B/104048B11.pdf": {
+  "id": 31295,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "5ef15931c9a1228f4fa7598ddf9578b654b6a9e0d40a658f7dfec69c64290312",
+  "paginas": 5
+ },
+ "RM/Andalien de Colina/8A/104048A5.pdf": {
+  "id": 31253,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "245eea7789246e7875e70d25d5a49e357cfb875abb1e0336b81b84755c997d7c",
+  "paginas": 5
+ },
+ "RM/Andalien de Colina/8A/104048A1.pdf": {
+  "id": 31249,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "3a87d6f5d34dc39891c296567b1d7a8584cbf66071b8ab58d20a9751c5ee0d6f",
+  "paginas": 5
+ },
+ "RM/Andalien de Colina/7B/104047B31.pdf": {
+  "id": 31243,
+  "comentario": "una hoja menos (preguntas d 1 al 31)",
+  "comentario_fecha": "2026-12-08T17:15:58-03:00",
+  "sha256": "9bd6c83c4d30334c3f3671cea9480cbbfebc988b21bdae8ad4f4ebf53af3856b",
+  "paginas": 4
+ },
+ "RM/Andalien de Colina/7A/104047A31.pdf": {
+  "id": 31208,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "506204d061a833b68e6434615ab5ee3d589951813d8d9218fe3d3abc69e30bf2",
+  "paginas": 5
+ },
+ "RM/Escuela Básica Santa Teresa del Carmelo/7A/104017A8.pdf": {
+  "id": 30841,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "6b821ad84f721d73eb27af29e30749f7f3b2336872ff9dd1a6438769f1e1a55a",
+  "paginas": 5
+ },
+ "RM/Escuela Básica Santa Teresa del Carmelo/5A/104015A1.pdf": {
+  "id": 30668,
+  "comentario": "El archivo fisico tiene 4 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "c7ded9c68ea58a4f5e89727b3eb65fbdbe61a0136e7409d0d9ca8eedc413e599",
+  "paginas": 4
+ },
+ "RM/Escuela Premio Nobel Pablo Neruda/8B/104038B32.pdf": {
+  "id": 30664,
+  "comentario": "encuesta extra 5-6",
+  "comentario_fecha": "2026-12-08T16:51:13-03:00",
+  "sha256": "6a7f6fca3ca7368bfa277c88b7b8a117069fc6daeac13756c64096f250d88715",
+  "paginas": 5
+ },
+ "RM/Escuela Premio Nobel Pablo Neruda/8A/104038A25.pdf": {
+  "id": 30628,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "c370999692f2be44b330e8726a7771b2002b0a0528151ba764cc7fa831ab5197",
+  "paginas": 5
+ },
+ "RM/Escuela Premio Nobel Pablo Neruda/8A/104038A22.pdf": {
+  "id": 30625,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "01600f2051d50b0925f9f65b486c69685770b73f838049e6acea8931f4a8d214",
+  "paginas": 5
+ },
+ "RM/Escuela Premio Nobel Pablo Neruda/8A/104038A2.pdf": {
+  "id": 30605,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "b3449e44839004194335b156042539335df2162f522b0d75cf97e9c46ccd8dbd",
+  "paginas": 5
+ },
+ "RM/Escuela Premio Nobel Pablo Neruda/7C/104037C22.pdf": {
+  "id": 30591,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "4c9917f4cbf918cccb7d2a32b44a685e9638a7f58ad9cb74d471d3fa00a63254",
+  "paginas": 5
+ },
+ "RM/Escuela Premio Nobel Pablo Neruda/7C/104037C20.pdf": {
+  "id": 30589,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "5b4296246e59dcb5e6e1fa8e3884afecc7acc39802e1cd0a39964dd65624c465",
+  "paginas": 5
+ },
+ "RM/Escuela Premio Nobel Pablo Neruda/7B/104037B22.pdf": {
+  "id": 30562,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "26004a1f0cc648cd4160071623d37012249d4cea32f648925984db0c370b47cf",
+  "paginas": 5
+ },
+ "RM/Escuela Premio Nobel Pablo Neruda/5A/104035A32.pdf": {
+  "id": 30410,
+  "comentario": "El archivo fisico tiene 4 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "4f632a8886ef161797ca632aac403b4acf07593ea4d8e5dabb29573fdd1732c4",
+  "paginas": 4
+ },
+ "RM/Escuela Premio Nobel Pablo Neruda/5A/104035A31.pdf": {
+  "id": 30409,
+  "comentario": "El archivo fisico tiene 4 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "f8ee6808b91cc19c0dcf7da26c25d01ddb34b01764a20bae1c33546df88479ad",
+  "paginas": 4
+ },
+ "RM/Escuela Premio Nobel Pablo Neruda/5A/104035A30.pdf": {
+  "id": 30408,
+  "comentario": "El archivo fisico tiene 4 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "d87a26af1fa7c6bed7ce1dc583405179f838c2f800df07c70c205e95aca9ea97",
+  "paginas": 4
+ },
+ "RM/Escuela Premio Nobel Pablo Neruda/5A/104035A1.pdf": {
+  "id": 30379,
+  "comentario": "El archivo fisico tiene 4 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "f7cf47f1d93025a5c2f1a43943abb632b5996eefddeee9900dfe1e4b51716e6c",
+  "paginas": 4
+ },
+ "RM/Liceo Esmeralda/8B/104058B32.pdf": {
+  "id": 30221,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "2d3fb26e4fdaf0c8e459f4a3aaf73160c346925cb28ca80700b8c2a4e14c4313",
+  "paginas": 5
+ },
+ "BIOBÍO/Liceo La Asunción/6E/47626E1.pdf": {
+  "id": 29752,
+  "comentario": "la encuesta físicamente trae una hoja extra de presentación",
+  "comentario_fecha": "2026-12-09T13:29:55-03:00",
+  "sha256": "71fa1b30290287b83f186ea3f170fc468f061b9637e68d3b0a628d3efa32ae01",
+  "paginas": 7
+ },
+ "BIOBÍO/Liceo La Asunción/6C/47626C1.pdf": {
+  "id": 29632,
+  "comentario": "la encuesta físicamente trae hoja extra de presentación",
+  "comentario_fecha": "2026-12-09T13:32:43-03:00",
+  "sha256": "af670e564c11b58a813fb6653a3e7077a36dbaeb6d9ff8838a939019b09d657b",
+  "paginas": 7
+ },
+ "BIOBÍO/Liceo La Asunción/6B/47626B40.pdf": {
+  "id": 29629,
+  "comentario": "la encuesta físicamente trae una hoja extra de presentación",
+  "comentario_fecha": "2026-12-09T13:33:44-03:00",
+  "sha256": "fb5da14a0e9f5b13dd8233b791a905dd8ffe7bb26a641aa1fb27af594c959b3d",
+  "paginas": 7
+ },
+ "BIOBÍO/Liceo La Asunción/5E/47625E32.pdf": {
+  "id": 29543,
+  "comentario": "la carpeta física esta incompleta, faltan 1 hojas (preguntas 1 a la 25)",
+  "comentario_fecha": "2026-12-09T15:27:23-03:00",
+  "sha256": "22cdf6623ff938c65213cccf71665fb3b9825b08781a2a02812c3225621501c3",
+  "paginas": 3
+ },
+ "BIOBÍO/Liceo La Asunción/5A/47625A1.pdf": {
+  "id": 29343,
+  "comentario": "la encuesta físicamente trae una hoja extra de presentación",
+  "comentario_fecha": "2026-12-09T13:35:10-03:00",
+  "sha256": "f4b903c1f30bfe4cdaa725fcf5d790d6fe67204c5a3694354bc4b4ea36a4342a",
+  "paginas": 7
+ },
+ "BIOBÍO/Liceo La Asunción/7E/47627E39.pdf": {
+  "id": 29339,
+  "comentario": "la encuesta física trae una hoja de presentación extra",
+  "comentario_fecha": "2026-12-09T15:03:56-03:00",
+  "sha256": "f99eeb37b5c76d17fcf01f152c7e74680e398296b2f8f29cb5679f0a0de0ebc3",
+  "paginas": 8
+ },
+ "BIOBÍO/Liceo La Asunción/7E/47627E1.pdf": {
+  "id": 29301,
+  "comentario": "la encuesta física trae una hoja de presentación extra.",
+  "comentario_fecha": "2026-12-09T15:02:46-03:00",
+  "sha256": "564708e85863c8139f8682fea27eb0dbf37348cb70ce0702215183dc78e33326",
+  "paginas": 8
+ },
+ "BIOBÍO/Liceo La Asunción/8E/47628E27.pdf": {
+  "id": 29282,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "e4ae9286188ff388989fe4d47624d94c21a39c098cc1f3e6b8682bcbf84f752e",
+  "paginas": 5
+ },
+ "BIOBÍO/Liceo La Asunción/8E/47628E12.pdf": {
+  "id": 29267,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "62c3ce9496567cd00aec4148b90aa5393ad100c2b6ed207eeb97e84db305d365",
+  "paginas": 5
+ },
+ "BIOBÍO/Liceo La Asunción/8D/47628D29.pdf": {
+  "id": 29243,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "21a5def8e2a6673c7f44ec87650c9b1bdaa40d8b59c8cc5f79a723aebd65af51",
+  "paginas": 5
+ },
+ "BIOBÍO/Liceo La Asunción/8B/47628B1.pdf": {
+  "id": 29135,
+  "comentario": "la encuesta física tiene una hoja de presentación extra.",
+  "comentario_fecha": "2026-12-09T15:17:37-03:00",
+  "sha256": "91e0bdb067497bbb38987fb4352e9dcad88bc6d011162ab36d6e65c52b81fabd",
+  "paginas": 8
+ },
+ "BIOBÍO/Liceo La Asunción/8A/47628A40.pdf": {
+  "id": 29131,
+  "comentario": "la encuesta física tiene una hoja de presentación extra",
+  "comentario_fecha": "2026-12-09T15:11:24-03:00",
+  "sha256": "0b1265c7ac82f5bd5a16386169ec613edce6e18e76991d2adc0362001a92a55d",
+  "paginas": 8
+ },
+ "BIOBÍO/Liceo La Asunción/7D/47627D38.pdf": {
+  "id": 29045,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "dd62822004820099839b7aa7da968cbfaa1f468fe1e5a66d24d2c24ca36afcd2",
+  "paginas": 5
+ },
+ "BIOBÍO/Liceo La Asunción/7D/47627D1.pdf": {
+  "id": 29008,
+  "comentario": "la encuesta física trae una pagina extra (preguntas 32 al 59)",
+  "comentario_fecha": "2026-12-09T15:00:44-03:00",
+  "sha256": "6a1669d1c6cc2b728ca51321fcf3c06c8d3a92d235a9565ebef9b3ce46969bb5",
+  "paginas": 8
+ },
+ "BIOBÍO/Liceo La Asunción/7C/47627C1.pdf": {
+  "id": 28970,
+  "comentario": "la encuesta física trae una pagina extra de presentación",
+  "comentario_fecha": "2026-12-09T14:58:01-03:00",
+  "sha256": "06d524b1f8a9fb5d04a2c211e8fc0f45f403a4ca37110813a23909e3033b79db",
+  "paginas": 8
+ },
+ "O´HIGGINS/Colegio Particular Subv, Children School/8A/155158A33.pdf": {
+  "id": 28717,
+  "comentario": "La encuesta fiscalmente tiene 2 paginas adicionales",
+  "comentario_fecha": "2026-12-08T15:04:41-03:00",
+  "sha256": "ea81d684ca3730d4a577bf5a890f296a85a7f58f497dc7b9246e6e78cce6993c",
+  "paginas": 8
+ },
+ "O´HIGGINS/Colegio Particular Subv, Children School/6A/155156A40.pdf": {
+  "id": 28716,
+  "comentario": "El archivo fisico tiene 4 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "6d17d60c0122eb09020a76524aa2c0ed1921d674020501feda40964b34cfdf76",
+  "paginas": 4
+ },
+ "O´HIGGINS/Escuela Municipal Virginia Bravo/7A/21397A13.pdf": {
+  "id": 28715,
+  "comentario": "la encuesta tiene 1 página repetida. (1 de respuestas)",
+  "comentario_fecha": "2026-12-08T14:56:29-03:00",
+  "sha256": "560cd952c601c523c97e53b82783c77eb81799b07e8113d912c8bf10c1896c14",
+  "paginas": 8
+ },
+ "O´HIGGINS/Colegio María Escobillana Guzmán/4A/157624A31.pdf": {
+  "id": 28712,
+  "comentario": "El archivo fisico tiene 4 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "1b1bdfadc10d21b319505c7dfb30eec7c12c0677638144fe4847d39afd5878b7",
+  "paginas": 4
+ },
+ "BIOBÍO/Escuela Manuel Amat y Juniet/5B/48985B28.pdf": {
+  "id": 28688,
+  "comentario": "El archivo fisico tiene 4 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "30a63626da520fc78d0de10641e24ec790dae6162ffd5e6cfcec7252af83cd71",
+  "paginas": 4
+ },
+ "BIOBÍO/Escuela Manuel Amat y Juniet/5A/48985A34.pdf": {
+  "id": 28687,
+  "comentario": "El archivo fisico tiene 4 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "b51ce7515480294a9ed2bc089c356a042ef4bb85b6ca89f86d8bfbf4b2cacd7d",
+  "paginas": 4
+ },
+ "RM/Centro Educ. Part. María Reina Inmaculada/7A/107347A35.pdf": {
+  "id": 28641,
+  "comentario": "Faltaba hoja impresa y le agregan una hoja de encuesta",
+  "comentario_fecha": "2026-12-08T15:40:26-03:00",
+  "sha256": "659580041c1b19e304a1e0e9ec3f4cb3f52da6c60dcb386dc0bec4a661b5f506",
+  "paginas": 7
+ },
+ "RM/Escuela Básica G-N°737 Santa Emilia/6A/108406A22.pdf": {
+  "id": 28611,
+  "comentario": "Falta la ultima hoja impresa. (hoja en blanco)",
+  "comentario_fecha": "2026-12-08T15:30:20-03:00",
+  "sha256": "1de223367c6f867e170eee49233e6fa28c247c2874c49aebb5c1933ab04337aa",
+  "paginas": 4
+ },
+ "BIOBÍO/Escuela República del Perú/5A/47195A21.pdf": {
+  "id": 28557,
+  "comentario": "la encuesta físicamente trae una página extra.",
+  "comentario_fecha": "2026-12-09T12:33:41-03:00",
+  "sha256": "7e512f8bb1cbcac42a4174a020ebc875062d88fc1fff77a3164a957c3c4dd72e",
+  "paginas": 6
+ },
+ "BIOBÍO/INstituto Humanidades San Francisco De Asis/8A/49738A36.pdf": {
+  "id": 28528,
+  "comentario": "Encuesta físicamente falta una página.",
+  "comentario_fecha": "2026-12-09T12:25:12-03:00",
+  "sha256": "ef7185ac01a007e268d42a9ac6297a744ac52b91dc4eedb59d4bc60791a2654e",
+  "paginas": 5
+ },
+ "BIOBÍO/INstituto Humanidades San Francisco De Asis/6A/49736A38.pdf": {
+  "id": 28527,
+  "comentario": "el archivo físicamente tiene 4 páginas,",
+  "comentario_fecha": "2026-12-09T12:27:18-03:00",
+  "sha256": "225f8f4fa5ff2ec263d1d7c67aa2191b84e9306579d93db0bd3ba7de536c0a77",
+  "paginas": 4
+ },
+ "BIOBÍO/INstituto Humanidades San Francisco De Asis/5A/49735A31.pdf": {
+  "id": 28525,
+  "comentario": "la encuesta física trae una hoja extra.",
+  "comentario_fecha": "2026-12-09T12:30:37-03:00",
+  "sha256": "15a83b3427184ff67d24fbec36dcb78fade47c9e6c98d4273d5634330353bada",
+  "paginas": 7
+ },
+ "BIOBÍO/Colegio Galvarino de Lomas coloradas/6A/46176A26.pdf": {
+  "id": 28524,
+  "comentario": "la encuesta trae físicamente una hoja repetida (preguntas 26 a las 55)",
+  "comentario_fecha": "2026-12-09T13:23:01-03:00",
+  "sha256": "1edfe297d6a69fa766797032b776aaa2071136ec9c15662a944dccfbc441a3c1",
+  "paginas": 8
+ },
+ "BIOBÍO/Colegio San Agustín/7A/180357A28.pdf": {
+  "id": 28523,
+  "comentario": "página repetida (preguntas del 1 al 25)",
+  "comentario_fecha": "2026-12-08T17:48:40-03:00",
+  "sha256": "1e16a02f02506b09c9a556d36ef91d94d76846292398db7344a740a9ae8ccb15",
+  "paginas": 8
+ },
+ "BIOBÍO/Colegio San Agustín/7A/180357A27.pdf": {
+  "id": 28522,
+  "comentario": "página repetida (preguntas 1 al 25)",
+  "comentario_fecha": "2026-12-08T17:48:03-03:00",
+  "sha256": "dc221842542b11c8324f8e9795075f5daeee9e374788409b83d9e7530d35367e",
+  "paginas": 8
+ },
+ "BIOBÍO/Colegio San Agustín/7A/180357A26.pdf": {
+  "id": 28521,
+  "comentario": "página repetida (preguntas 1 al 25)",
+  "comentario_fecha": "2026-12-08T17:46:38-03:00",
+  "sha256": "3f28316ed30430f5df07d1ebe5d9f9c1d99a54ba1cb73744627589de2856d0b9",
+  "paginas": 8
+ },
+ "BIOBÍO/Colegio San Agustín/7A/180357A25.pdf": {
+  "id": 28520,
+  "comentario": "página repetida (preguntas 1 al 25)",
+  "comentario_fecha": "2026-12-08T17:45:43-03:00",
+  "sha256": "65c0b02f70e103d17f4945cbd79f4ec6f2f5a89a2e87be45358682eae476d7b4",
+  "paginas": 8
+ },
+ "BIOBÍO/Escuela Guarilihue Alto/6A/40526A25.pdf": {
+  "id": 28519,
+  "comentario": "La encuesta tiene una hoja extra de presentación",
+  "comentario_fecha": "2026-12-09T13:26:11-03:00",
+  "sha256": "2495ea153db0f4da4d5fa9c3db8723af4685dd2baf2eb6ad73f4b3437f51be3e",
+  "paginas": 8
+ },
+ "RM/Escuela Básica f-n°738 Los Rulos/5A/198375A31.pdf": {
+  "id": 28518,
+  "comentario": "Encuesta con una hoja sin impresión.",
+  "comentario_fecha": "2026-12-08T15:24:52-03:00",
+  "sha256": "a7231c99fc0ebdd197075e72afa6115d4341eeca0aeadb3d44ca1f4ac04f13ac",
+  "paginas": 4
+ },
+ "RM/Colegio Niño Jesús/7B/107137B34.pdf": {
+  "id": 28517,
+  "comentario": "Trae una hoja extra de presentación",
+  "comentario_fecha": "2026-12-08T15:38:13-03:00",
+  "sha256": "ee6dcb74398073d7de378dae858f5ac36206c19383f4923faf1966d0fe73bf10",
+  "paginas": 7
+ },
+ "RM/Escuela Basica Francisco Petrinovic Karlovac/8A/104098A31.pdf": {
+  "id": 28386,
+  "comentario": "falta una hoja de preguntas (de 26 a las 55).",
+  "comentario_fecha": "2026-12-08T15:31:58-03:00",
+  "sha256": "cc58c5fa6909cfb6ed8511fd19c2ae1a73ed3d7151f586f6dc125440b43cb6cd",
+  "paginas": 4
+ },
+ "RM/Escuela Basica Francisco Petrinovic Karlovac/6A/104096A30.pdf": {
+  "id": 28385,
+  "comentario": "El archivo fisico tiene 4 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "93f2f9be5c1a27de2e704acd6738bb284da1110a33e9aa90331a32cb15232c80",
+  "paginas": 4
+ },
+ "RM/Escuela Básica F-N°835 Hermanos Sanchez/7A/106737A37.pdf": {
+  "id": 28384,
+  "comentario": "se repite hoja de preguntas de la 1 a la 31",
+  "comentario_fecha": "2026-12-08T15:41:44-03:00",
+  "sha256": "1ed981fc7b1082bd4570f9f62d7f2500fba6b1903060cd5ef1813dfcab9a7cc7",
+  "paginas": 8
+ },
+ "RM/Colegio Instituto San Luis de Curacaví/8A/108518A26.pdf": {
+  "id": 28383,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "ec3ed743de4f169c1692c409aac84a1c216c75842320749ee386ae2af368668d",
+  "paginas": 5
+ },
+ "RM/Colegio Instituto San Luis de Curacaví/5A/108515A28.pdf": {
+  "id": 28382,
+  "comentario": "Tiene una hoja de presentación del alumno extra.",
+  "comentario_fecha": "2026-12-08T15:27:57-03:00",
+  "sha256": "84e302dfc9a73f79d9a93a6d2a72b4bf8dd56c15a3c2384ecba35fee35fc50d2",
+  "paginas": 7
+ },
+ "RM/Escuela básica Municipal Paula Jaraquemada/7B/257117B1.pdf": {
+  "id": 28381,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "0531e73a3857262cc71c9ffab27ee77b41b1461464079fac504a2f00424f25fb",
+  "paginas": 5
+ },
+ "RM/Escuela básica Municipal Paula Jaraquemada/6A/257116A40.pdf": {
+  "id": 28380,
+  "comentario": "Se repite la última hoja de preguntas.",
+  "comentario_fecha": "2026-12-08T15:44:06-03:00",
+  "sha256": "1b148644065120bf77fbf8267dab2e4dd7cab65ea72fcff916c04c72612d7ec7",
+  "paginas": 7
+ },
+ "RM/Escuela básica Municipal Paula Jaraquemada/7A/257117A25.pdf": {
+  "id": 22116,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "d4bf4ff38933517a41b4f896f8fe59657fa40341b9edbe38d5cd87719f2eb1f3",
+  "paginas": 5
+ },
+ "RM/Esc. Bas. y Esp. Centro integral Altair de Batuco/7A/252887A33.pdf": {
+  "id": 21566,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "978db2cd82a7e4ca009f4bca1ce8d46364aaa9779c3c7ca785b9e4f4366a4264",
+  "paginas": 5
+ },
+ "O´HIGGINS/Colegio Particular Subv, Children School/5A/155155A29.pdf": {
+  "id": 20439,
+  "comentario": "El archivo fisico tiene 4 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "8b6d2e2cda7aa37e6392fc7cb96438b64896d0f19120ab95aea1fc58d29072dd",
+  "paginas": 4
+ },
+ "O´HIGGINS/Escuela Municipal de San Roberto/6A/23636A2.pdf": {
+  "id": 19642,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "e300173375fefaa8e022b8eb9caadd2e7d25777c234d89dd2e249520a46fc08c",
+  "paginas": 5
+ },
+ "BIOBÍO/Escuela Remigio Castro Aburto/6A/49926A20.pdf": {
+  "id": 16806,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "15d2cb93fcd50ccf5b9d18d3ca5c8964f707ccc64482351728079723454e298c",
+  "paginas": 5
+ },
+ "BIOBÍO/INstituto Humanidades San Francisco De Asis/8B/49738B32.pdf": {
+  "id": 15460,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "00b29c86f83f5de0b4a4660ab942a2b9cac8cf6ed5a9e3c5eb23ebccb2153495",
+  "paginas": 5
+ },
+ "BIOBÍO/INstituto Humanidades San Francisco De Asis/7A/49737A27.pdf": {
+  "id": 15342,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "816720679877bd6987584ec1cac05ae08f03080fd431765c3037622a04eded08",
+  "paginas": 5
+ },
+ "RM/Escuela Básica G-N°737 Santa Emilia/8A/108408A22.pdf": {
+  "id": 8827,
+  "comentario": "El archivo fisico tiene 5 paginas.",
+  "comentario_fecha": "2026-12-11T12:59:25-03:00",
+  "sha256": "0e4601000074fabd1c81d72fe089262b73c68a9f702b5a1665e9225ee12170e4",
+  "paginas": 5
+ }
+}

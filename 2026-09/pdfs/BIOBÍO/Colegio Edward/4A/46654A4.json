@@ -1,0 +1,595 @@
+{
+  "metadata": {
+    "type": "TEST-A",
+    "student_name": "LAUTARO EMILIO TORO TORRES",
+    "student_run": "25543800-K",
+    "valid_rut": true,
+    "student_age": null,
+    "student_gender": 1,
+    "date": "14-10-2026",
+    "folio": "46654A4",
+    "survey_id": "46654A16",
+    "grade_range": "4° - 5°",
+    "extraction_date": "2026-11-22",
+    "total_questions": 50,
+    "school_name": "Colegio Edward",
+    "grade_folder": "4A",
+    "folio_printed": true,
+    "folio_matches_survey_id": false,
+    "original_filename": "46654A16.pdf",
+    "final_folio": "46654A4",
+    "folio_source": "printed",
+    "responses_refreshed": "2026-11-22"
+  },
+  "responses": [
+    {
+      "question": "1",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "2",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "3",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "4",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "5",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "6",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "7",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "8",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "9",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "10",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "11",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "12",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "13",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "14",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "15",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "16",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "marked_labels": [
+        "No es cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "17",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "18",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "19",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "20",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "21",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "22",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "marked_labels": [
+        "No es cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "23",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "24",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "25",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "26",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "27",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "marked_labels": [
+        "No es cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "28",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "29",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "30",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "marked_labels": [
+        "No es cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "31",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "marked_labels": [
+        "Poco cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "32",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "33",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "marked_labels": [
+        "Nunca"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "34",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "marked_labels": [
+        "Nunca"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "35",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "36",
+      "answer": 2,
+      "marked_columns": [
+        2
+      ],
+      "marked_labels": [
+        "Rara vez"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "37",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "38",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "marked_labels": [
+        "Nunca"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "39",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "40",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "marked_labels": [
+        "Nunca"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "41",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "42",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "marked_labels": [
+        "Nunca"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "43",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "44",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "45",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "46",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "47",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "48",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "49",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "marked_labels": [
+        "A veces"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "50",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    }
+  ],
+  "extraction_usage": {
+    "model": "claude-sonnet-4-5-20250929",
+    "input_tokens": 9342,
+    "output_tokens": 1068,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "total_tokens": 10410,
+    "cost_usd": 0.044046
+  },
+  "reextraction_usage": {
+    "model": "claude-sonnet-5-5",
+    "batch": false,
+    "input_tokens": 23949,
+    "output_tokens": 2260,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2851,
+    "total_tokens": 29060,
+    "cost_usd": 0.070783
+  }
+}
