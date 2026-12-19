@@ -33,6 +33,8 @@ program define prep_base
     merge m:1 folio using `nomina', keep(master match) gen(_en_nomina)
     quietly count if _en_nomina == 1
     display as text "Encuestas sin folio en la nómina: " r(N)
+    gen byte en_nomina = (_en_nomina == 3)
+    drop _en_nomina
 
     // El grupo sale del encabezado impreso; si falta, de la nómina. Se marca la discrepancia.
     gen byte grupo_nom_cod = 1 if grupo_nom == "Control"
@@ -72,6 +74,23 @@ program define prep_base
     label variable n_double "n_double. Preguntas con doble marca"
     label variable rbd "rbd. RBD Establecimiento"
     label variable grupo_discrepa "grupo_discrepa. Grupo del encabezado distinto del de la nómina"
+    label variable en_nomina "en_nomina. El folio existe en la nómina"
+    label variable nom_est "nom_est. Establecimiento según nómina"
+    label variable region "region. Región según nómina"
+    label variable curso_2026 "curso_2026. Curso 2026 según nómina"
+    label variable letra "letra. Letra del curso según nómina"
+    label variable sexo_nom "sexo_nom. Sexo según nómina"
+    label variable modelo "modelo. Modelo de intervención según nómina"
+    label variable grupo_nom "grupo_nom. Grupo según nómina (Control o Tratamiento)"
+    label variable cohorte "cohorte. Cohorte según nómina"
+    label variable valid_rut "valid_rut. RUT de la encuesta válido"
+    label values en_nomina si_no
+
+    // Toda la metadata al principio; las preguntas p1..pN van al final
+    order folio folio_fuente folio_impreso folio_dup en_nomina grado_form grupo grupo_discrepa ///
+          tipo_orig rbd nom_est region curso_2026 letra colegio carpeta_curso cohorte modelo ///
+          grupo_nom sexo sexo_nom nombre rut valid_rut edad fecha error_code revisar manuscrito ///
+          n_blank n_double
     label values grado_form grado_form
     label values grupo grupo
     label values tipo_orig tipo_orig

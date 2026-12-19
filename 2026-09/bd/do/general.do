@@ -27,7 +27,7 @@ run "$dos/labels_comunes.do"
 run "$dos/programas.do"
 
 // Nómina (una fila por folio)
-import delimited "$csv/nomina.csv", clear stringcols(1) encoding(UTF-8) varnames(1)
+import delimited "$csv/nomina.csv", clear stringcols(1) encoding(UTF-8) varnames(1) bindquote(strict)
 keep folio rbd nom_est region curso_2026 letra sexo_nom modelo grupo_nom cohorte
 tempfile nomina
 save `nomina'
