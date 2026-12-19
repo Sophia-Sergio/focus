@@ -3,13 +3,12 @@
 2026-09: survey JSONs -> CSVs for the Stata pipeline (2026-09/bd/do).
 
     python3 2026-09/scripts/build/json_to_csv.py 2026-09/pdfs \
-        --out 2026-09/bd/csv --nomina 2026-09/Nomina_estudiantes_C1yC2.xlsx
+        --out 2026-09/bd/csvs --nomina 2026-09/Nomina_estudiantes_C1yC2.xlsx
 
 Outputs (in --out):
   bd_<4_5|5_6|6_7|7_8>_<A|B>.csv   one per header range and form; p1..pN in the PRINTED order.
-  bd_50_consolidada.csv            4-5 and 5-6 (50 items), A and B, p1..p50 in form-A order.
-  bd_68_consolidada.csv            6-7 and 7-8 (68 items), A and B, p1..p68 in form-A order.
-  equivalencias.csv                common item <-> position in A <-> position in B.
+  equivalencias.csv                common item <-> position in A <-> position in B (documentation;
+                                   the reordering itself is done in Stata, 4_5_reorder.do / 6_7_reorder.do).
   excluidas.csv                    JSONs left out and why.
   nomina.csv                       (with --nomina) the roster with snake_case headers.
 
@@ -150,11 +149,6 @@ def build_row(jp, d, grade, form, dup_count):
     return row, cells
 
 
-def reorder_to_form_a(cells, n):
-    """cells = printed order of form B; returns the items in form-A order."""
-    return [cells[pos_in_b(k, n) - 1] for k in range(1, n + 1)]
-
-
 def write_csv(path: Path, header, rows):
     with open(path, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
@@ -183,7 +177,7 @@ def write_nomina(xlsx: Path, out: Path):
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("root", help="folder with the survey JSONs, e.g. 2026-09/pdfs")
-    ap.add_argument("--out", default="2026-09/bd/csv")
+    ap.add_argument("--out", default="2026-09/bd/csvs")
     ap.add_argument("--nomina", help="roster xlsx; writes nomina.csv")
     ap.add_argument("--include-projection", action="store_true")
     args = ap.parse_args(argv)
@@ -195,18 +189,12 @@ def main(argv):
     folios = Counter(folio_of(jp, d["metadata"]) for jp, d, _, _ in surveys)
 
     per_form = {(g, f): [] for g in GRADES for f in "AB"}
-    cons = {50: [], 68: []}
     for jp, d, grade, form in surveys:
         row, cells = build_row(jp, d, grade, form, folios)
-        n = N_ITEMS[grade]
         per_form[(grade, form)].append(list(row.values()) + cells)
-        common = cells if form == "A" else reorder_to_form_a(cells, n)
-        cons[n].append(list(row.values()) + common)
 
     for (g, f), rows in per_form.items():
         write_csv(out / f"bd_{g}_{f}.csv", ID_COLUMNS + [f"p{i}" for i in range(1, N_ITEMS[g] + 1)], rows)
-    for n, rows in cons.items():
-        write_csv(out / f"bd_{n}_consolidada.csv", ID_COLUMNS + [f"p{i}" for i in range(1, n + 1)], rows)
     eq = equivalences()
     write_csv(out / "equivalencias.csv", list(eq[0]), [list(r.values()) for r in eq])
     write_csv(out / "excluidas.csv", ["json", "motivo"], [[str(p), why] for p, why in excluded])
@@ -214,8 +202,6 @@ def main(argv):
     print(f"Encuestas incluidas: {len(surveys)}  |  excluidas: {len(excluded)}")
     for (g, f), rows in per_form.items():
         print(f"  bd_{g}_{f}.csv: {len(rows)}")
-    for n, rows in cons.items():
-        print(f"  bd_{n}_consolidada.csv: {len(rows)}")
     dups = sorted(k for k, v in folios.items() if v > 1)
     if dups:
         print(f"  ATENCIÓN: {len(dups)} folios repetidos (columna folio_dup): {', '.join(dups[:10])}")

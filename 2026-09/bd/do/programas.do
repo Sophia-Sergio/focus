@@ -83,13 +83,12 @@ end
 // ---------------------------------------------------------------------------
 // aplicar_correcciones: aplica correcciones.csv (folio, variable, valor, motivo), si existe.
 //   Las preguntas se anotan con la numeración IMPRESA (la de la hoja y la página de revisión).
-//   En las consolidadas (opción consolidada, cert(31|49)) una pregunta de una encuesta forma B
-//   se traslada al orden de la forma A.
+//   Se aplica a cada base por grado y forma, ANTES de apilar y reordenar las consolidadas.
 //   valor: 1-4, .a-.d, o texto para variables de texto (rut, nombre).
 // ---------------------------------------------------------------------------
 capture program drop aplicar_correcciones
 program define aplicar_correcciones
-    syntax using/ [, CONSOLIDADA CERT(integer 31)]
+    syntax using/
     capture confirm file `"`using'"'
     if _rc {
         display as text "Sin correcciones (no existe `using')"
@@ -114,19 +113,11 @@ program define aplicar_correcciones
         capture confirm string variable `v`i''
         local es_texto = (_rc == 0)
 
-        local v_b "`v`i''"
-        if "`consolidada'" != "" & regexm("`v`i''", "^p([0-9]+)$") {
-            local k = real(regexs(1))
-            local kk = cond(`k' >= 20, `k' - 19, `k' + `cert')
-            local v_b "p`kk'"
-        }
-
         if `es_texto' {
             quietly replace `v`i'' = "`x`i''" if folio == "`f`i''"
         }
         else {
-            quietly replace `v_b' = `x`i'' if folio == "`f`i''" & tipo_orig == 2
-            quietly replace `v`i'' = `x`i'' if folio == "`f`i''" & tipo_orig != 2
+            quietly replace `v`i'' = `x`i'' if folio == "`f`i''"
         }
         local ++aplicadas
     }
