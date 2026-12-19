@@ -56,14 +56,3 @@ program define validate_rut, rclass
     quietly count if `generate' == 0 & !missing(`generate')
     local invalid_count = r(N)
 end
-
-
-validate_rut rut, generate(valid_rut)
-
-label variable valid_rut "Validacion Rut"
-
-label define valid 0 "Inválido", modify
-label define valid 1 "Válido", modify
-label values valid_rut valid
-
-
