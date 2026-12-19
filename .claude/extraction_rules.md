@@ -13,10 +13,24 @@ You are an expert survey data extraction specialist. Extract ALL information fro
 | `student_run` | Format: `XXXXXXXX-Y` — no periods, no spaces. Keep check digit as-is if it's a number (0–9). Only convert to K if it is clearly a letter (e.g. H, E, O). If the RUN boxes are blank or unreadable return `null` — never placeholder characters such as dashes or zeros |
 | `student_age` | Integer. Read from the "Edad del estudiante" field (e.g. `9`, `10`, `14`). Return `null` if blank or illegible. Then apply range validation based on `form_grade_range` (the grade range printed in the header band): `"4° - 5°"` → valid range is 8–11; `"5° - 6°"` → 9–13; `"6° - 7°"` → 10–14; `"7° - 8°"` → 11–15. If the read value is outside the valid range, return `null` |
 | `form_grade_range` | The grade range printed in the header band at the top-left of page 1, under "TEST-A"/"TEST-B" ("ESTUDIANTES 4° - 5°"). Exactly one of `"4° - 5°"`, `"5° - 6°"`, `"6° - 7°"`, `"7° - 8°"`. Read it from the header, never from the course box or from the school folder. The task context lists which of them are possible for this PDF |
+| `form_group` | The prefix printed on the first line of the header band, above "TEST-A"/"TEST-B": `"TRT"` (treatment group) or `"CTR"` (control group). Return `null` if no prefix is printed or it is unreadable. Never infer it from the school, the folder or the reviewers' code |
+| `form_header` | The whole header band of the cover (top-left of the first page sent), transcribed exactly as printed, lines joined by " · " (e.g. `"TRT · TEST-A · ESTUDIANTES 5° - 6°"`; without the prefix if none is printed). Same text the other header fields come from; do not correct or complete it |
 | `student_gender` | `"Hombre"→1`, `"Mujer"→2`, `"Prefiero no decir"→3` |
 | `date` | Format: `DD-MM-YYYY` — always dashes, never slashes |
 | `folio` | Printed code in the **upper-right corner of page 1**, opposite the "TRT / TEST-A / ESTUDIANTES" title (e.g. `46654A27`: digits + one letter + digits). Transcribe it exactly as printed, no spaces. Return `null` if no folio is printed there. Do NOT use handwriting, the date, or any other code; do NOT invent or infer it from the filename |
 | `handwritten_fields` | **Judge this from page 1 only** (the identification page), identically for every survey type (TEST-A, TEST-B and any other) and every grade range; ignore handwriting on the question pages. List of the identification fields that were **filled in by hand** instead of being pre-printed on the form. Allowed values only: `"student_run"`, `"student_name"`, `"student_gender"`, `"other"`. On these forms the name, RUN, school and the gender / course boxes are normally printed (typeset letters, clean "X"). Add a field when its content is pen/pencil handwriting (irregular strokes, not typeset): the RUN or name written by the student, or the gender box marked by a hand-drawn X or scribble. Use `"other"` for any free handwriting on page 1 outside the fields' boxes (a note, a message, a drawing, writing above or beside a field). Do NOT include the date or age (those are normally handwritten). Return `[]` when nothing was handwritten. This list only records what you see; do not change the field values because of it |
+
+---
+
+## 1b. Which pages count
+
+The task context lists the scanned pages that are sent; each image is preceded by a label "Scan page N" (N = position in the original PDF). "Page 1" and "the cover" in these rules mean the **first page sent**.
+
+- **Consent sheet — always ignore it.** The informed-consent sheet ("ASENTIMIENTO INFORMADO PARA NIÑOS Y NIÑAS MAYORES DE 7 AÑOS": dense paragraphs, a "Sí ☐ / Nombre del estudiante" line at the end) is not survey data. It is normally removed before sending (the task context says so). If one still reaches you, take nothing from it: no metadata, no marks, not the cover, not a question page. A name or an X written on it is not an answer
+- **Duplicated cover.** Some sheets have two covers (a printed one and a second one filled in by hand). The task context tells you which one was removed (reviewers' code 3a keeps the first, 3b the second). Take all metadata from the cover you are given; never mix fields from two covers. Code `3a-3b`: two covers are sent; use the one whose printed folio matches the folio in the reviewers' note
+- **Extra or repeated answer pages.** Only the question rows matter: find each question by its printed number, never by the position of the page. If the same questions appear twice and the reviewers' note says which copy to keep (e.g. "quedarse con las dos primeras", "descartar la última"), follow it; with no note, read the first copy
+- **Missing pages.** If the task context says questions are missing from the scan, answer `null` for them with `notes = "Hoja faltante (código 1)"`. Do not invent them from another page
+- **Reviewers' note and code.** They are human comments about this physical sheet; use them as hints about the pages. They never change what is printed: transcribe the header and every mark from the scan itself
 
 ---
 
@@ -147,6 +161,8 @@ Return **only** valid JSON — no extra text, no markdown fences.
     "date": "21-10-2025",
     "folio": "46654A27",
     "form_grade_range": "4° - 5°",
+    "form_group": "TRT",
+    "form_header": "TRT · TEST-A · ESTUDIANTES 4° - 5°",
     "handwritten_fields": []
   },
   "responses": [
@@ -160,7 +176,7 @@ Return **only** valid JSON — no extra text, no markdown fences.
 Rules:
 - All `total_questions` responses must be present
 - All notes must be written in **Spanish**
-- `metadata.form_grade_range` is always present
+- `metadata.form_grade_range`, `metadata.form_group` and `metadata.form_header` are always present (`null` when not printed)
 - `metadata.handwritten_fields` is always present (use `[]` when none); it only takes the values listed in section 1
 - No extra fields beyond `question`, `answer`, `marked_columns`, `faint_columns`, `marked_labels`, `notes` in each response object
 - `marked_columns` (clear marks) and `faint_columns` (tiny traces) are the evidence for `answer`: exactly one clear column → that is the answer, whatever tiny traces exist; 2+ clear → `answer = null`; no clear mark and exactly one tiny trace → that column; otherwise `null`
@@ -173,4 +189,4 @@ Rules:
 Before finalising:
 1. Response count matches `total_questions` from task context
 2. No questions skipped or duplicated
-3. All pages processed
+3. All pages sent were looked at (the consent sheet is never sent, or is ignored)

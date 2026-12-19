@@ -2,7 +2,13 @@
 """Idempotent sync of PDFs from box.itservicios.cl into a local folder,
 preserving the server folder tree.
 
-Usage: sync_itservicios.py [OUT_DIR]   (default: <repo>/2026-09/pdfs)
+Usage: sync_itservicios.py [OUT_DIR] [--only NAME_OR_PATH ...] [--folder PATH ...]
+       (OUT_DIR default: <repo>/2026-09/pdfs)
+  --folder  check/download every file under a server folder
+          (BIOBÍO/Liceo La Asunción/5A). Can be combined with --only.
+  --only  check/download just these files instead of the whole tree. Each value is
+          a file name (47625A1 or 47625A1.pdf) or a server path ending in it
+          (BIOBÍO/Liceo La Asunción/5A/47625A1.pdf). Skips hashing everything else.
 Reads IT_SERVICIOS_KEY from the environment or <repo>/.env.
 
 Safe to run repeatedly: files already present with a matching SHA-256 are
@@ -99,9 +105,25 @@ def load_renames(out):
 
 
 def main():
-    if len(sys.argv) > 1 and sys.argv[1].startswith("-"):
+    args = sys.argv[1:]
+    only, folders, cur = [], [], None
+    rest = []
+    for x in args:
+        if x == "--only":
+            cur = only
+        elif x == "--folder":
+            cur = folders
+        elif cur is not None and not x.startswith("-"):
+            cur.append(x)
+        else:
+            rest.append(x)
+            cur = None
+    args = rest
+    if ("--only" in sys.argv and not only) or ("--folder" in sys.argv and not folders):
         sys.exit(__doc__)
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "2026-09" / "pdfs"
+    if args and args[0].startswith("-"):
+        sys.exit(__doc__)
+    out = Path(args[0]) if args else REPO / "2026-09" / "pdfs"
     files = list_files()
     renames = load_renames(out)
     # Comments left by itservicios on each file (API fields comentario / comentario_fecha).
@@ -111,6 +133,22 @@ def main():
             "id": a["id"], "comentario": a["comentario"], "comentario_fecha": a.get("comentario_fecha"),
             "sha256": a["sha256"], "paginas": a.get("paginas")}
         for a in files if a.get("comentario")}
+    if only or folders:
+        import unicodedata
+        nfc = lambda t: unicodedata.normalize("NFC", t).strip("/")
+        want = [nfc(o) for o in only]
+        want = [w if w.lower().endswith(".pdf") else w + ".pdf" for w in want]
+        fol = [nfc(f) for f in folders]
+
+        def key(a):
+            return nfc("/".join([safe(x) for x in a["ruta_carpeta"].split(" / ")] + [safe(a["nombre"])]))
+
+        sel = [a for a in files if any(key(a) == w or key(a).endswith("/" + w) for w in want)
+               or any(key(a).startswith(f + "/") for f in fol)]
+        if not sel:
+            sys.exit(f"--only/--folder: no file on the server matches {only + folders}")
+        print(f"selected {len(sel)} of {len(files)} server files", flush=True)
+        files = sel
     out.mkdir(parents=True, exist_ok=True)
     (out / ".comentarios.json").write_text(json.dumps(comments, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"comments saved: {len(comments)} -> {out / '.comentarios.json'}")

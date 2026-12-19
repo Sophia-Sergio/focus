@@ -1,0 +1,754 @@
+{
+  "metadata": {
+    "type": "TEST-A",
+    "student_name": "HUERTA ORTIZ, AGUSTÍN EMILIO",
+    "student_run": "24151200-2",
+    "valid_rut": true,
+    "student_age": null,
+    "student_gender": 1,
+    "date": null,
+    "folio": "622330",
+    "form_grade_range": "7° - 8°",
+    "form_group": "TRT",
+    "form_header": "TRT · TEST-A · ESTUDIANTES 7° - 8°",
+    "handwritten_fields": [
+      "other"
+    ],
+    "survey_id": "47628A40",
+    "grade_range": "7° - 8°",
+    "scan_pages": 8,
+    "pages_skipped": [
+      {
+        "page": 2,
+        "reason": "portada duplicada (código 3a: se usa la página 1)"
+      },
+      {
+        "page": 3,
+        "reason": "hoja de consentimiento (asentimiento informado)"
+      }
+    ],
+    "error_code": "3a",
+    "error_label": "se duplica la portada, considerar página 1",
+    "error_note": "la encuesta física tiene una hoja de presentación extra — además trae pagina de consentimiento",
+    "extraction_date": "2026-12-17",
+    "total_questions": 68,
+    "school_name": "Liceo La Asunción",
+    "grade_folder": "8A",
+    "folio_printed": true,
+    "folio_matches_survey_id": false,
+    "mark_rule_overrides": 0,
+    "revisar": [
+      "anotación manuscrita fuera de los campos",
+      "código de error 3a: se duplica la portada, considerar página 1"
+    ],
+    "revisar_preguntas": []
+  },
+  "responses": [
+    {
+      "question": "1",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "2",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "3",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "4",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "5",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "6",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "7",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "8",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "9",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "10",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "11",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "12",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "13",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "14",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "15",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "16",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "17",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "18",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "19",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "20",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "21",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "22",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "23",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "24",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "25",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "26",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "27",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "28",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "29",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "30",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "31",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "32",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "33",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "34",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "35",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "36",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "37",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "38",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "39",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "40",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "41",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "42",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "43",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "44",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "45",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "46",
+      "answer": null,
+      "marked_columns": [],
+      "faint_columns": [],
+      "marked_labels": [],
+      "notes": "Sin respuesta visible"
+    },
+    {
+      "question": "47",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Muy cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "48",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "No es cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "49",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Bastante cierto"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "50",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Nunca"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "51",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "52",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "53",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "54",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "A veces"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "55",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "56",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "57",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "58",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "59",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "60",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Nunca"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "61",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "62",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "63",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Nunca"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "64",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Nunca"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "65",
+      "answer": 3,
+      "marked_columns": [
+        3
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "A veces"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "66",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "67",
+      "answer": 1,
+      "marked_columns": [
+        1
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Nunca"
+      ],
+      "notes": ""
+    },
+    {
+      "question": "68",
+      "answer": 4,
+      "marked_columns": [
+        4
+      ],
+      "faint_columns": [],
+      "marked_labels": [
+        "Siempre"
+      ],
+      "notes": ""
+    }
+  ],
+  "extraction_usage": {
+    "model": "claude-haiku-5-5",
+    "batch": false,
+    "input_tokens": 29182,
+    "output_tokens": 6657,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 6295,
+    "total_tokens": 42134,
+    "cost_usd": 0.00631
+  }
+}

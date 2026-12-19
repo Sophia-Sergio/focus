@@ -1,0 +1,284 @@
+{
+  "metadata": {
+    "type": "TEST-A",
+    "student_name": "BAEZA PORRA, MIA PASCAL",
+    "student_run": "25447248-6",
+    "valid_rut": false,
+    "student_age": null,
+    "student_gender": 2,
+    "date": "20-02-2026",
+    "folio": "46654A26",
+    "survey_id": "46654A11",
+    "grade_range": "4° - 5°",
+    "extraction_date": "2026-11-22",
+    "total_questions": 50,
+    "school_name": "Colegio Edward",
+    "grade_folder": "4A",
+    "folio_printed": true,
+    "folio_matches_survey_id": false,
+    "original_filename": "46654A11.pdf",
+    "final_folio": "46654A26",
+    "folio_source": "printed"
+  },
+  "responses": [
+    {
+      "question": "1",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "2",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "3",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "4",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "5",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "6",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "7",
+      "answer": 3,
+      "notes": ""
+    },
+    {
+      "question": "8",
+      "answer": 2,
+      "notes": ""
+    },
+    {
+      "question": "9",
+      "answer": 3,
+      "notes": ""
+    },
+    {
+      "question": "10",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "11",
+      "answer": 2,
+      "notes": ""
+    },
+    {
+      "question": "12",
+      "answer": 3,
+      "notes": ""
+    },
+    {
+      "question": "13",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "14",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "15",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "16",
+      "answer": 3,
+      "notes": ""
+    },
+    {
+      "question": "17",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "18",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "19",
+      "answer": 2,
+      "notes": ""
+    },
+    {
+      "question": "20",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "21",
+      "answer": 1,
+      "notes": ""
+    },
+    {
+      "question": "22",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "23",
+      "answer": 3,
+      "notes": ""
+    },
+    {
+      "question": "24",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "25",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "26",
+      "answer": 2,
+      "notes": ""
+    },
+    {
+      "question": "27",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "28",
+      "answer": 3,
+      "notes": ""
+    },
+    {
+      "question": "29",
+      "answer": 2,
+      "notes": ""
+    },
+    {
+      "question": "30",
+      "answer": 1,
+      "notes": ""
+    },
+    {
+      "question": "31",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "32",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "33",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "34",
+      "answer": 2,
+      "notes": ""
+    },
+    {
+      "question": "35",
+      "answer": 3,
+      "notes": ""
+    },
+    {
+      "question": "36",
+      "answer": 3,
+      "notes": ""
+    },
+    {
+      "question": "37",
+      "answer": 2,
+      "notes": ""
+    },
+    {
+      "question": "38",
+      "answer": 1,
+      "notes": ""
+    },
+    {
+      "question": "39",
+      "answer": 1,
+      "notes": ""
+    },
+    {
+      "question": "40",
+      "answer": 2,
+      "notes": ""
+    },
+    {
+      "question": "41",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "42",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "43",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "44",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "45",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "46",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "47",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "48",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "49",
+      "answer": 4,
+      "notes": ""
+    },
+    {
+      "question": "50",
+      "answer": 4,
+      "notes": ""
+    }
+  ],
+  "extraction_usage": {
+    "model": "claude-sonnet-4-5-20250929",
+    "input_tokens": 9342,
+    "output_tokens": 1067,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "total_tokens": 10409,
+    "cost_usd": 0.044031
+  }
+}

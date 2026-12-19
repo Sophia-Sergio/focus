@@ -1,0 +1,36 @@
+{
+  "next_id": 24,
+  "batches": [
+    {
+      "id": "msgbatch_01AMs64era8QqWtpWnqUC25Y",
+      "created": "2026-11-22T14:44:28",
+      "items": {
+        "s0000001": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A8.pdf",
+        "s0000002": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A9.pdf",
+        "s0000003": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A19.pdf",
+        "s0000004": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A18.pdf",
+        "s0000005": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A23.pdf",
+        "s0000006": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A22.pdf",
+        "s0000007": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A20.pdf",
+        "s0000008": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A21.pdf",
+        "s0000009": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A10.pdf",
+        "s0000010": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A11.pdf",
+        "s0000011": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A13.pdf",
+        "s0000012": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A12.pdf",
+        "s0000013": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A16.pdf",
+        "s0000014": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A17.pdf",
+        "s0000015": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A15.pdf",
+        "s0000016": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A14.pdf",
+        "s0000017": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A7.pdf",
+        "s0000018": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A6.pdf",
+        "s0000019": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A4.pdf",
+        "s0000020": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A5.pdf",
+        "s0000021": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A1.pdf",
+        "s0000022": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A2.pdf",
+        "s0000023": "2026-09/pdfs/BIOBÍO/Colegio Edward/6A/46656A3.pdf"
+      },
+      "collected": true,
+      "failed": 0
+    }
+  ]
+}

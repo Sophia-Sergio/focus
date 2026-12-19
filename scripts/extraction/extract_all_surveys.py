@@ -78,6 +78,9 @@ except ImportError:
     os.system("pip3 install python-dotenv")
     from dotenv import load_dotenv
 
+sys.path.insert(0, str(Path(__file__).parent))
+from page_rules import page_plan, skip_reason   # consent-page removal + the reviewers' error codes
+
 # Load .env from scripts/ directory (one level up from this file)
 load_dotenv(Path(__file__).parent.parent / ".env")
 
@@ -165,15 +168,16 @@ FORM_VARIANTS = {50: ["4° - 5°", "5° - 6°"], 68: ["6° - 7°", "7° - 8°"]}
 
 
 def form_layout(pdf_path) -> Dict:
-    """total_questions, scale_1_end, the possible grade ranges and a fallback range, from the PDF page count
-    (the folder name only picks the fallback range)."""
-    try:
-        pages = pdf2image.pdfinfo_from_path(str(pdf_path))["Pages"]
-    except Exception:
-        pages = None
+    """total_questions, scale_1_end, the possible grade ranges and a fallback range.
+    Order of authority: the reviewers' error code (which form was applied / expected), then the number of pages
+    that are actually sent (consent sheet and duplicated cover removed), then the folder's grade."""
+    plan = page_plan(str(pdf_path))
+    pages = len(plan["keep"]) if plan["n_pages"] else None
     m = re.match(r"^(\d)([A-Z])$", Path(pdf_path).parent.name)
     grade = int(m.group(1)) if m else None
-    if pages is not None:
+    if plan["form_questions"]:
+        wide = plan["form_questions"] == 68
+    elif pages is not None:
         wide = pages >= 6
     else:                                   # unreadable PDF: fall back to the folder's grade
         wide = grade is not None and grade >= 6
@@ -181,7 +185,7 @@ def form_layout(pdf_path) -> Dict:
     default = ({6: "6° - 7°", 7: "6° - 7°", 8: "7° - 8°"}.get(grade) or "6° - 7°") if wide else \
               ("5° - 6°" if grade == 6 else "4° - 5°")
     return {"total_questions": total, "scale_1_end": 49 if wide else 31, "options": FORM_VARIANTS[total],
-            "default_range": default, "pages": pages}
+            "default_range": default, "pages": pages, "plan": plan}
 
 
 class SurveyExtractor:
@@ -202,14 +206,18 @@ class SurveyExtractor:
         # Explicit timeout: the SDK default waits up to 10 minutes on a stalled request.
         self.client = anthropic.Anthropic(api_key=self.api_key, timeout=300.0, max_retries=2)
 
-    def pdf_to_base64_images(self, pdf_path: str) -> List[Dict]:
-        """Convert PDF pages to base64-encoded images."""
+    def pdf_to_base64_images(self, pdf_path: str, keep: Optional[List[int]] = None) -> List[Dict]:
+        """Convert PDF pages to content blocks: a "Scan page N" label then the base64 image, for the pages in
+        `keep` (1-based; None = all). Dropped pages (consent sheet, duplicated cover) are never sent."""
         try:
             # Convert PDF to images
             images = pdf2image.convert_from_path(pdf_path, dpi=200)
 
             image_data = []
             for i, image in enumerate(images):
+                if keep is not None and (i + 1) not in keep:
+                    continue
+                image_data.append({"type": "text", "text": f"Scan page {i + 1}"})
                 # Convert to RGB if necessary
                 if image.mode != 'RGB':
                     image = image.convert('RGB')
@@ -243,14 +251,15 @@ class SurveyExtractor:
         the images; only the page images and the small task context vary per survey.
         cache_ttl: None/"5m" (default) or "1h" (recommended for batches).
         """
-        images = self.pdf_to_base64_images(pdf_path)
+        lay = form_layout(pdf_path)
+        plan = lay["plan"]
+        images = self.pdf_to_base64_images(pdf_path, plan["keep"] if plan["n_pages"] else None)
         if not images:
             print(f"Failed to convert PDF to images: {pdf_path}")
             return None
 
         filename_without_ext = Path(pdf_path).stem
 
-        lay = form_layout(pdf_path)
         grade_range, total_questions, scale_1_end = lay["default_range"], lay["total_questions"], lay["scale_1_end"]
         options = " or ".join(f'"{r}"' for r in lay["options"])
 
@@ -268,7 +277,7 @@ class SurveyExtractor:
   - Column titles: Scale 1 (Certainty) = No es cierto / Poco cierto / Bastante cierto / Muy cierto; Scale 2 (Frequency) = Nunca / Rara vez / A veces / Siempre. They are identical in every grade range
   - Always confirm with the header band of the table that contains each question
 - extraction_date: "{datetime.now().strftime('%Y-%m-%d')}"
-
+{self.pages_context(plan)}
 The extraction rules are in the system prompt. Extract the survey shown in the images above."""
 
         cache_control = {"type": "ephemeral"}
@@ -285,8 +294,34 @@ The extraction rules are in the system prompt. Extract the survey shown in the i
         if self.effort:
             params["output_config"] = {"effort": self.effort}
         ctx = {"pdf_path": str(pdf_path), "survey_id": filename_without_ext, "grade_range": grade_range,
-               "total_questions": total_questions, "options": lay["options"]}
+               "total_questions": total_questions, "options": lay["options"], "plan": plan}
         return params, ctx
+
+    @staticmethod
+    def pages_context(plan: Dict) -> str:
+        """Task-context lines about which scanned pages were sent and what the reviewers' code says (may be '')."""
+        if not plan.get("n_pages"):
+            return ""
+        lines = [f"- Scanned pages: the PDF has {plan['n_pages']}; sent below: {', '.join(map(str, plan['keep']))}. "
+                 f"Each image is preceded by its label \"Scan page N\". The first page sent is the cover (\"page 1\" in the rules)"]
+        for pg, why in sorted(plan["drop"].items()):
+            lines.append(f"- Scan page {pg} was removed before sending ({why})")
+        code = plan["code"]
+        if code and code != "7":
+            lines.append(f"- Reviewers' error code for this file: {code} = {plan['label']}")
+        if plan["note"]:
+            lines.append(f"- Reviewers' note (human, may be informal): {plan['note']}")
+        if code == "3a-3b":
+            lines.append("- Two covers are sent: take the metadata from the cover whose printed folio equals the folio "
+                         "in the reviewers' note; if neither matches, from the first one")
+        if plan["form_hint"]:
+            grp, typ = plan["form_hint"]
+            lines.append(f"- The code says the form actually applied is {typ}, group {'control (CTR)' if grp == 'CTR' else 'treatment (TRT)'}, "
+                         f"and total_questions above is for that form. Still report what the header band prints")
+        if plan["missing"]:
+            rng = ", ".join(f"{r.start}–{r.stop - 1}" for r in plan["missing"])
+            lines.append(f"- Questions {rng} are not in the scan (missing sheet): answer null for them")
+        return "\n".join(lines) + "\n"
 
     @staticmethod
     def response_text(message) -> str:
@@ -305,7 +340,7 @@ The extraction rules are in the system prompt. Extract the survey shown in the i
         """The per-survey context (same rules as prepare_request) without rendering images."""
         lay = form_layout(pdf_path)
         return {"pdf_path": str(pdf_path), "survey_id": Path(pdf_path).stem, "grade_range": lay["default_range"],
-                "total_questions": lay["total_questions"], "options": lay["options"]}
+                "total_questions": lay["total_questions"], "options": lay["options"], "plan": lay["plan"]}
 
     SCALE_1 = ["No es cierto", "Poco cierto", "Bastante cierto", "Muy cierto"]
     SCALE_2 = ["Nunca", "Rara vez", "A veces", "Siempre"]
@@ -413,6 +448,17 @@ The extraction rules are in the system prompt. Extract the survey shown in the i
         read = meta.get("form_grade_range")
         meta["form_grade_range"] = read if read in ctx.get("options", []) else None   # model-read header, validated
         meta["grade_range"] = meta["form_grade_range"] or ctx["grade_range"]
+        # Header band of page 1 (TRT = treatment group, CTR = control group) and the page/error-code context
+        group = str(meta.get("form_group") or "").strip().upper()
+        meta["form_group"] = group if group in ("TRT", "CTR") else None
+        header = meta.get("form_header")
+        meta["form_header"] = re.sub(r"\s+", " ", str(header)).strip() if header else None
+        plan = ctx.get("plan") or {}
+        meta["scan_pages"] = plan.get("n_pages")
+        meta["pages_skipped"] = [{"page": pg, "reason": why} for pg, why in sorted((plan.get("drop") or {}).items())]
+        meta["error_code"] = plan.get("code") or None
+        meta["error_label"] = plan.get("label") or None
+        meta["error_note"] = plan.get("note") or None
         meta["extraction_date"] = datetime.now().strftime("%Y-%m-%d")
         meta["total_questions"] = ctx["total_questions"]
         meta["school_name"] = Path(pdf_path).parent.parent.name
@@ -436,7 +482,15 @@ The extraction rules are in the system prompt. Extract the survey shown in the i
         scale_1_end = 49 if ctx["total_questions"] == 68 else 31
         survey_data["metadata"]["mark_rule_overrides"] = SurveyExtractor.enforce_mark_rule(
             survey_data.get("responses", []), scale_1_end)
+        # Code 1: the reviewers say these questions are not in the scan -> no answer, whatever the model read
+        gone = {q for rg in plan.get("missing") or [] for q in rg}
+        for r in survey_data.get("responses", []):
+            if str(r.get("question")).isdigit() and int(r["question"]) in gone:
+                r.update({"answer": None, "marked_columns": [], "faint_columns": [], "marked_labels": [],
+                          "notes": "Hoja faltante (código 1)"})
         SurveyExtractor.add_review_flags(survey_data["metadata"], survey_data.get("responses", []))
+        if plan.get("code") and plan["code"] != "7":
+            survey_data["metadata"]["revisar"].append(f"código de error {plan['code']}: {plan['label']}")
         survey_data["extraction_usage"] = build_usage(usage, batch=batch)
         return survey_data
 
@@ -576,6 +630,7 @@ The extraction rules are in the system prompt. Extract the survey shown in the i
 # rename_by_folio.py they carry their folio, which may also be purely numeric.
 # Everything else in a course folder (Lista-de-curso, Nomina-de-estudiantes,
 # Reporte-por-curso, Planilla, "...-Una-hoja-extra", ...) is not a survey.
+IGNORE_SKIP_CODES = False    # set from --ignore-skip-codes: also extract files whose code is 6 (key in by hand) or 9 (discard)
 SURVEY_FILENAME_RE = re.compile(r"^(\d+[A-Z]\d+|\d{5,})$")  # 46654A7, or a numeric folio
 
 
@@ -588,13 +643,21 @@ def find_pending_pdfs(base_dir: str, force: bool = False) -> List[Tuple[str, str
     base_path = Path(base_dir)
     pending = []
 
+    skipped = []
     for pdf_file in base_path.rglob("*.pdf"):
         if not is_survey_pdf(pdf_file):
             continue
         json_file = pdf_file.parent / f"{pdf_file.stem}.json"
         if force or not json_file.exists():
+            why = None if IGNORE_SKIP_CODES else skip_reason(pdf_file)
+            if why:
+                skipped.append((pdf_file.name, why))
+                continue
             pending.append((str(pdf_file), str(json_file)))
-
+    if skipped:
+        print(f"Skipping {len(skipped)} files by the reviewers' error code (use --ignore-skip-codes to extract them):")
+        for name, why in skipped:
+            print(f"  {name}: {why}")
     return pending
 
 
@@ -895,6 +958,11 @@ def process_single_survey(pdf_path: str, api_key: Optional[str] = None, force: b
 
     json_path = pdf.parent / f"{pdf.stem}.json"
 
+    why = None if IGNORE_SKIP_CODES else skip_reason(pdf)
+    if why:
+        print(f"Skipping {pdf.name}: {why} (use --ignore-skip-codes to extract it anyway)")
+        return
+
     if not force and json_path.exists():
         print(f"Already processed: {json_path.name}  (use --force to reprocess)")
         return
@@ -944,8 +1012,24 @@ def process_all_surveys(base_dir: str, api_key: Optional[str] = None,
     _run_batch(extractor, pending, delay)
 
 
+def assign_folios_for(target: str) -> None:
+    """Final step for a finished curso folder: give a folio to the surveys without one (see assign_folios.py).
+    Runs on every folder under `target` whose PDFs all have a JSON; unfinished folders are left for later."""
+    from assign_folios import process, roster_folios
+    base = Path(target)
+    folders = sorted({p.parent for p in base.rglob("*.json")}) if base.is_dir() else []
+    if not folders:
+        return
+    used = roster_folios()
+    for folder in folders:
+        if find_pending_pdfs(str(folder)):
+            print(f"Folios: {folder.name} still has surveys pending, skipped")
+            continue
+        process(folder, used, dry=False, force=False)
+
+
 def main():
-    global ACTIVE_MODEL
+    global ACTIVE_MODEL, IGNORE_SKIP_CODES
     import argparse
 
     parser = argparse.ArgumentParser(
@@ -985,6 +1069,10 @@ def main():
     parser.add_argument("--sync", action="store_true",
                         help=f"Force the synchronous API even when more than {BATCH_AUTO_THRESHOLD} surveys are pending "
                              "(by default big folders use the Batches API, 50%% cheaper)")
+    parser.add_argument("--ignore-skip-codes", action="store_true",
+                        help="Also extract files whose reviewers' error code is 6 (key in by hand) or 9 (discard)")
+    parser.add_argument("--no-folios", action="store_true",
+                        help="Do not assign folios (metadata.folio_asignado) to surveys without one when a folder finishes")
     parser.add_argument("--wait", action="store_true",
                         help="With --batch: poll and collect until all batches finish")
 
@@ -992,6 +1080,7 @@ def main():
     SurveyExtractor.effort = args.effort
     SurveyExtractor.recheck_enabled = not args.no_recheck
     ACTIVE_MODEL = args.model or MODEL_ID
+    IGNORE_SKIP_CODES = args.ignore_skip_codes
 
     if args.test:
         args.max_files = 3
@@ -1039,6 +1128,8 @@ def main():
                 if done or not args.wait:
                     break
                 time.sleep(60)
+            if done and not args.no_folios:
+                assign_folios_for(args.target)
         return
 
     if args.refresh_responses and not args.batch and os.path.isfile(args.target):
@@ -1072,6 +1163,8 @@ def main():
             delay=args.delay,
             force=args.force,
         )
+        if not args.no_folios:
+            assign_folios_for(args.target)
     else:
         print(f"Error: Not a valid file or directory: {args.target}")
         sys.exit(1)
